@@ -793,9 +793,6 @@ img {
   z-index: 15;
   right: 14px;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
 }
 
 .guideDock.hidden {
@@ -824,16 +821,6 @@ img {
 
 .guideLauncher.away {
   opacity: 0;
-}
-
-.guideWhatsapp {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #128c4a;
-  color: #fff;
 }
 
 .guideDock .guideHello {

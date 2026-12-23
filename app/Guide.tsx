@@ -18,7 +18,7 @@ import {
   times,
   undecided
 } from "./guideFlow";
-import { whatsappGreeting, whatsappHref } from "./site";
+import { whatsappHref } from "./site";
 import { track } from "./track";
 import { useLook } from "./useLook";
 
@@ -222,16 +222,6 @@ export default function Guide() {
             ¿Qué estás pensando armar?
           </button>
         ) : null}
-        <a
-          className="guideWhatsapp"
-          href={whatsappHref(whatsappGreeting)}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Escribinos por WhatsApp"
-          data-origen="flotante"
-        >
-          <WhatsAppIcon size={24} />
-        </a>
         <button
           className={`guideLauncher${away ? " away" : ""}`}
           type="button"
