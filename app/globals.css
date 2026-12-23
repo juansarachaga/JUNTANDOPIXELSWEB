@@ -4,6 +4,7 @@
   --muted: #53616a;
   --line: #d9dfe2;
   --soft: #f1f4f5;
+  --navy: #101d39;
   --blue: #0060cc;
   --blue-dark: #004a9f;
   --orange: #ff7a14;
@@ -262,7 +263,8 @@ img {
 
 .hero {
   overflow: hidden;
-  background: var(--orange);
+  background: var(--navy);
+  color: #fff;
 }
 
 .heroGrid {
@@ -291,11 +293,20 @@ img {
 }
 
 .hero .primary {
-  background: var(--ink);
+  background: #fff;
+  color: var(--ink);
 }
 
 .hero .primary:hover {
-  background: #000;
+  background: #dbe8f7;
+}
+
+.hero .secondary {
+  color: #fff;
+}
+
+.hero .secondary:hover {
+  background: #2a3a5e;
 }
 
 .handArt {
@@ -625,7 +636,7 @@ img {
 
 .processSection li:nth-child(4) {
   min-height: 510px;
-  background: var(--ink);
+  background: var(--blue);
   color: #fff;
 }
 
@@ -646,7 +657,7 @@ img {
 .contactSection {
   position: relative;
   overflow: hidden;
-  background: var(--blue);
+  background: var(--navy);
   color: #fff;
 }
 
@@ -692,7 +703,7 @@ img {
 }
 
 .contactSection .secondary:hover {
-  background: var(--blue-dark);
+  background: #2a3a5e;
 }
 
 .contactEmail {
@@ -752,7 +763,8 @@ img {
   flex-direction: column;
   overflow: hidden;
   padding: clamp(36px, 5vw, 80px) clamp(18px, 4vw, 60px) 0;
-  background: var(--orange);
+  background: var(--navy);
+  color: #fff;
 }
 
 .consultAside h1 {
