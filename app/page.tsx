@@ -171,6 +171,8 @@ function JsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    image: `${siteUrl}/juntando-pixels-globo.jpg`,
+    logo: `${siteUrl}/icon.png`,
     name: "Juntando Pixels",
     alternateName: [
       "JuntandoPixels",
@@ -230,10 +232,24 @@ function JsonLd() {
     ]
   };
 
+  // Imagen cuadrada que preferimos para la miniatura de Google.
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: `${siteUrl}/`,
+    name: "Juntando Pixels",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/juntando-pixels-globo.jpg`,
+      width: 1200,
+      height: 1200
+    }
+  };
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, webPage]) }}
     />
   );
 }
