@@ -19,7 +19,7 @@ const nextConfig = {
             value: "juntandopixels.vercel.app"
           }
         ],
-        destination: "https://juntandopixels.com/:path*",
+        destination: "https://www.juntandopixels.com/:path*",
         permanent: true
       }
     ];

@@ -1,4 +1,4 @@
-export const siteUrl = "https://juntandopixels.com";
+export const siteUrl = "https://www.juntandopixels.com";
 export const email = "juntandopixels@gmail.com";
 
 /**

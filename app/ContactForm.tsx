@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Clipboard, Mail, Send } from "lucide-react";
+import { track } from "./track";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { whatsappHref, whatsappNumber } from "./site";
 
@@ -106,6 +107,7 @@ export default function ContactForm({ email }: ContactFormProps) {
       return;
     }
 
+    track("contacto_whatsapp", { origen: "formulario" });
     window.open(whatsappHref(readForm(form).body), "_blank", "noopener");
   }
 
@@ -152,6 +154,7 @@ export default function ContactForm({ email }: ContactFormProps) {
 
       if (response.ok && result.ok) {
         setStatus("sent");
+        track("generate_lead", { origen: "formulario" });
         setStatusMessage("¡Listo! Recibimos tu consulta. Te vamos a responder por email o WhatsApp.");
         form.reset();
         setSelectedNeeds([]);

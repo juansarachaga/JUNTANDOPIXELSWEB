@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://juntandopixels.com";
+import { siteUrl } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

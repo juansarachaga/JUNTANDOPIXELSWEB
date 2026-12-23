@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import ContactClicks from "./ContactClicks";
 import { siteUrl } from "./site";
 
 const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-text" });
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "Juntando Pixels",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "/juntando-pixels-compartir.jpg",
         width: 1200,
         height: 630,
         alt: "Juntando Pixels - Aplicaciones, desarrollo web y productos digitales"
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
       "Juntando Pixels | Aplicaciones y desarrollo web en La Plata",
     description:
       "Desarrollo de aplicaciones, productos digitales personalizados, eCommerce y sitios web para empresas y profesionales.",
-    images: ["/opengraph-image.png"]
+    images: ["/juntando-pixels-compartir.jpg"]
   },
   robots: {
     index: true,
@@ -115,6 +116,7 @@ export default function RootLayout({
           </>
         ) : null}
         {children}
+        <ContactClicks />
       </body>
     </html>
   );
