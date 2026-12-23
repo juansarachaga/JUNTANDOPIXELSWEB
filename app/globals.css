@@ -1280,6 +1280,15 @@ img {
 }
 
 @media (max-width: 640px) {
+  /* Medidas que cortan igual con la tipografía de respaldo: la portada no salta. */
+  h1 {
+    font-size: min(2.6rem, 10vw);
+  }
+
+  .hero .lead {
+    max-width: 20.5em;
+  }
+
   .guideLauncher,
   .idleBalloon {
     width: 46px;
