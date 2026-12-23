@@ -723,18 +723,229 @@ img {
   font-size: 0.94rem;
 }
 
-.whatsappFloat {
+/* JP, la guía */
+
+.mascot {
+  position: relative;
+  display: block;
+}
+
+.mascot img {
+  width: 100%;
+}
+
+.mascot svg {
+  position: absolute;
+  top: 29%;
+  left: 17%;
+  width: 52%;
+}
+
+.eyes {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: blink 5s infinite;
+}
+
+@keyframes blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+.guideDock {
   position: fixed;
   z-index: 15;
-  right: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  width: 56px;
-  height: 56px;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.guideDock.hidden {
+  visibility: hidden;
+}
+
+.guideDock button,
+.guide button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.guideLauncher {
+  width: 66px;
+  padding: 0;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 55%));
+  transition: opacity 300ms, transform 200ms;
+}
+
+.guideLauncher:hover {
+  transform: translateY(-4px);
+}
+
+.guideLauncher.away {
+  opacity: 0;
+}
+
+.guideWhatsapp {
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: #128c4a;
   color: #fff;
+}
+
+.guideDock .guideHello {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  border-radius: 14px 14px 2px 14px;
+  padding: 11px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+  animation: rise 300ms ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.guide {
+  position: fixed;
+  z-index: 40;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: min(390px, 100vw - 28px);
+  max-height: min(640px, 100dvh - 28px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 60%);
+  animation: rise 220ms ease-out;
+}
+
+.guide:focus {
+  outline: none;
+}
+
+.guideTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 10px 12px 18px;
+}
+
+.guideTop .mascot {
+  width: 42px;
+  flex: none;
+}
+
+.guideTop p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.guideTop strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.guideTop button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.guideLog {
+  min-height: 72px;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 18px 6px;
+}
+
+.guideLog p {
+  max-width: 86%;
+  border-radius: 14px;
+  padding: 10px 14px;
+  line-height: 1.45;
+  animation: rise 260ms ease-out;
+}
+
+.guideLog .jp {
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+  background: #212a3c;
+}
+
+.guideLog .visita {
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.guideOptions,
+.guideEnd {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px 18px;
+}
+
+.guide .guideOptions button {
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.97rem;
+  line-height: 1.25;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.guide .guideOptions button:hover {
+  border-color: var(--accent-soft);
+  background: var(--surface-2);
+}
+
+.guideEnd {
+  flex-direction: column;
+}
+
+.guide .guideLink {
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Globo que pasa cuando nadie toca la página */
@@ -753,46 +964,45 @@ img {
 }
 
 .idleBalloon {
-  --size: clamp(130px, 17vw, 230px);
   position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--size);
-  animation: fly 18s linear forwards;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: 66px;
+  animation: fly 24s linear forwards;
 }
 
-.idleSky.back .idleBalloon {
-  animation-name: flyBack;
-}
-
-.idleBalloon img {
+.idleBalloon .mascot {
   animation: sway 3.6s ease-in-out infinite alternate;
 }
 
+/* Sale de la esquina, se va por la izquierda, vuelve más abajo y aterriza. */
 @keyframes fly {
-  from {
-    transform: translate(calc(var(--size) * -1.2), 62vh);
+  0% {
+    transform: translate(0, 0) scale(1);
   }
-  to {
-    transform: translate(calc(100vw + var(--size) * 0.2), 6vh);
+  12% {
+    transform: translate(-6vw, -22vh) scale(1.8);
   }
-}
-
-@keyframes flyBack {
-  from {
-    transform: translate(calc(100vw + var(--size) * 0.2), 62vh);
+  52% {
+    transform: translate(calc(-100vw - 80px), -58vh) scale(2.4);
   }
-  to {
-    transform: translate(calc(var(--size) * -1.2), 6vh);
+  52.01% {
+    transform: translate(calc(-100vw - 80px), -34vh) scale(2.4);
+  }
+  90% {
+    transform: translate(-8vw, -14vh) scale(1.6);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
   }
 }
 
 @keyframes sway {
   from {
-    transform: translateY(-12px) rotate(-4deg);
+    transform: translateY(-3px) rotate(-4deg);
   }
   to {
-    transform: translateY(12px) rotate(4deg);
+    transform: translateY(3px) rotate(4deg);
   }
 }
 

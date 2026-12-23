@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
-import IdleBalloon from "./IdleBalloon";
+import Guide from "./Guide";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -151,18 +151,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <IdleBalloon />
-      {whatsappNumber ? (
-        <a
-          className="whatsappFloat"
-          href={whatsappHref(whatsappGreeting)}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Escribinos por WhatsApp"
-        >
-          <WhatsAppIcon size={28} />
-        </a>
-      ) : null}
+      <Guide />
     </>
   );
 }

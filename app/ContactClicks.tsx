@@ -9,7 +9,7 @@ export default function ContactClicks() {
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a");
       if (link?.href.startsWith("https://wa.me/")) {
-        track("contacto_whatsapp", { origen: "enlace" });
+        track("contacto_whatsapp", { origen: link.dataset.origen || "enlace" });
       } else if (link?.href.startsWith("mailto:")) {
         track("contacto_email");
       }
