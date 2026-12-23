@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Gabarito } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { siteUrl } from "./site";
 
-const figtree = Figtree({ subsets: ["latin"], display: "swap", variable: "--font-text" });
-const gabarito = Gabarito({ subsets: ["latin"], display: "swap", variable: "--font-display" });
+const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-text" });
+const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101d39"
+  themeColor: "#0a0d14"
 };
 
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
@@ -96,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" className={`${figtree.variable} ${gabarito.variable}`}>
+    <html lang="es-AR" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         {googleAnalyticsId ? (
           <>
