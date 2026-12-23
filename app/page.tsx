@@ -32,7 +32,7 @@ const featuredProjects = [
   },
   {
     name: "Flores Adry",
-    text: "Optimizamos la tienda (carrito, checkout, cuenta y velocidad) y migramos el hosting, junto con las aplicaciones que usa el negocio.",
+    text: "Optimización de la tienda y migración del hosting y de las aplicaciones del negocio.",
     tech: "WordPress y WooCommerce",
     href: "https://floresadry.com",
     preview: "/project-previews/flores-adry.jpg"
