@@ -15,7 +15,10 @@ type MailDraft = {
   href: string;
 };
 
-type SubmitStatus = "idle" | "sending" | "sent" | "fallback" | "error";
+type SubmitStatus = "idle" | "sending" | "sent" | "error";
+
+const failMessage =
+  "No pudimos enviar la consulta. Tus datos siguen en el formulario: probá de nuevo en un momento.";
 
 const projectTypes = [
   "Aplicación web / producto a medida",
@@ -109,14 +112,15 @@ export default function ContactForm({ email }: ContactFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const form = event.currentTarget;
     const { name, clientEmail, phone, projectType, timeline, message, subject, body } =
-      readForm(event.currentTarget);
+      readForm(form);
 
     const href = `mailto:${email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
 
-    setDraft({ subject, body, href });
+    setDraft(null);
     setCopied(false);
     setStatus("sending");
     setStatusMessage("Enviando consulta...");
@@ -148,26 +152,23 @@ export default function ContactForm({ email }: ContactFormProps) {
 
       if (response.ok && result.ok) {
         setStatus("sent");
-        setStatusMessage("Consulta enviada. Te vamos a responder por email o WhatsApp.");
-        return;
-      }
-
-      if (result.fallback) {
-        setStatus("fallback");
-        setStatusMessage("No pudimos enviarlo automático. Te abrimos el email armado para mandarlo con un toque.");
-        window.location.href = href;
+        setStatusMessage("¡Listo! Recibimos tu consulta. Te vamos a responder por email o WhatsApp.");
+        form.reset();
+        setSelectedNeeds([]);
         return;
       }
 
       setStatus("error");
-      setStatusMessage(
-        result.message ||
-          "No pudimos enviar la consulta directo. Podés abrir el email o copiar el mensaje."
-      );
+      if (result.fallback) {
+        setDraft({ subject, body, href });
+        setStatusMessage(failMessage);
+      } else {
+        setStatusMessage(result.message || failMessage);
+      }
     } catch {
-      setStatus("fallback");
-      setStatusMessage("No pudimos conectar con el envío directo. Te abrimos el email como respaldo.");
-      window.location.href = href;
+      setStatus("error");
+      setDraft({ subject, body, href });
+      setStatusMessage(failMessage);
     }
   }
 
@@ -256,13 +257,13 @@ export default function ContactForm({ email }: ContactFormProps) {
         </div>
       ) : null}
 
-      {draft && status !== "sent" ? (
+      {draft ? (
         <div className="formResult" aria-live="polite">
           <div className="formResultHeader">
             <CheckCircle2 size={20} aria-hidden="true" />
             <div>
-              <strong>Consulta lista como respaldo</strong>
-              <span>Si no se envió directo o no se abrió tu correo, copiá el mensaje y mandalo a {email}.</span>
+              <strong>Si sigue sin funcionar</strong>
+              <span>Copiá la consulta y mandala a {email}.</span>
             </div>
           </div>
           <textarea readOnly value={draft.body} rows={8} aria-label="Consulta generada" />

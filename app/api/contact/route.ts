@@ -49,7 +49,8 @@ async function sendWithResend({
       reply_to: clientEmail,
       subject,
       text: details
-    })
+    }),
+    signal: AbortSignal.timeout(10000)
   });
 }
 
@@ -104,33 +105,44 @@ export async function POST(request: Request) {
     ].join("\n");
 
   if (!apiKey) {
+    console.error("Formulario: falta RESEND_API_KEY.");
     return NextResponse.json(
       {
         ok: false,
         fallback: true,
         message:
-          "No pudimos enviar la consulta automaticamente. Te dejamos el email armado como respaldo."
+          "No pudimos enviar la consulta."
       },
       { status: 503 }
     );
   }
 
-  const response = await sendWithResend({
-    apiKey,
-    fromEmail,
-    toEmail,
-    clientEmail,
-    subject,
-    details
-  });
+  let sent = false;
 
-  if (!response.ok) {
+  try {
+    const response = await sendWithResend({
+      apiKey,
+      fromEmail,
+      toEmail,
+      clientEmail,
+      subject,
+      details
+    });
+    sent = response.ok;
+    if (!sent) {
+      console.error("Formulario: Resend rechazó el envío.", response.status, await response.text());
+    }
+  } catch (error) {
+    console.error("Formulario: no hubo respuesta de Resend.", error);
+  }
+
+  if (!sent) {
     return NextResponse.json(
       {
         ok: false,
         fallback: true,
         message:
-          "No pudimos completar el envio directo. Podes usar el email armado como respaldo."
+          "No pudimos enviar la consulta."
       },
       { status: 502 }
     );
