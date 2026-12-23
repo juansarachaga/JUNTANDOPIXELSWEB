@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
+import HandArt from "./HandArt";
 import MobileMenu from "./MobileMenu";
+import PixelBoard from "./PixelBoard";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { email, siteUrl, whatsappGreeting, whatsappHref, whatsappNumber } from "./site";
 
@@ -17,25 +19,34 @@ const navItems = [
 
 const featuredProjects = [
   {
+    name: "Flores Adry",
+    text: "Optimización de la tienda y migración del hosting y de las aplicaciones del negocio.",
+    tech: "WordPress y WooCommerce",
+    href: "https://floresadry.com",
+    preview: "/project-previews/flores-adry.jpg",
+    width: 960,
+    height: 600,
+    tone: "toneAdry"
+  },
+  {
     name: "Domingo González & Cía",
     text: "Sitio institucional hecho desde cero: la empresa, sus productos y cómo contactarla.",
     tech: "Next.js",
     href: "https://www.domgonsa.com.ar/",
-    preview: "/project-previews/domingo-gonzalez.jpg"
+    preview: "/project-previews/domingo-gonzalez.jpg",
+    width: 960,
+    height: 600,
+    tone: "toneDomingo"
   },
   {
     name: "SUA Catering",
     text: "Sitio completo y tienda online, con la carga y el orden de los productos.",
     tech: "WordPress y WooCommerce",
     href: "https://suacatering.com.ar/",
-    preview: "/project-previews/sua-catering.jpg"
-  },
-  {
-    name: "Flores Adry",
-    text: "Optimización de la tienda y migración del hosting y de las aplicaciones del negocio.",
-    tech: "WordPress y WooCommerce",
-    href: "https://floresadry.com",
-    preview: "/project-previews/flores-adry.jpg"
+    preview: "/project-previews/sua-catering.jpg",
+    width: 946,
+    height: 452,
+    tone: "toneSua"
   }
 ];
 
@@ -270,43 +281,22 @@ function ContactButtons({ showWork = false }: { showWork?: boolean }) {
   );
 }
 
-// Piezas de una grilla de 16 x 10 sobre la imagen: [columna, fila, color].
-const heroPixels: [number, number, string][] = [
-  [0, 0, "gap"], [1, 0, "gap"], [2, 0, "orange"], [3, 0, "gap"], [5, 0, "gap"],
-  [0, 1, "gap"], [1, 1, "purple"], [3, 1, "gap"],
-  [0, 2, "gap"], [2, 2, "green"],
-  [0, 3, "blue"], [1, 3, "gap"], [0, 5, "gap"],
-  [15, 9, "gap"], [14, 9, "gap"], [13, 9, "blue"], [11, 9, "gap"],
-  [15, 8, "orange"], [15, 7, "gap"], [13, 8, "gap"]
-];
-
 function Hero() {
   return (
     <section className="hero" id="inicio">
       <div className="container heroGrid">
         <div className="heroCopy">
-          <h1>Hacemos la web, la tienda o el sistema que tu negocio necesita</h1>
+          <h1>
+            <span>Webs,</span> <span>tiendas y</span> <span>sistemas</span>{" "}
+            <span>a medida</span>
+          </h1>
           <p className="lead">
             Somos un equipo de La Plata. Diseñamos, programamos y publicamos, y
             seguimos estando cuando hay que cambiar algo.
           </p>
           <ContactButtons showWork />
         </div>
-        <div className="heroPicture">
-          <Image
-            src="/project-previews/sua-catering.jpg"
-            alt="Sitio y tienda online de SUA Catering"
-            width={960}
-            height={600}
-            priority
-            sizes="(max-width: 900px) 92vw, 640px"
-          />
-          <svg viewBox="0 0 16 10" aria-hidden="true">
-            {heroPixels.map(([x, y, color]) => (
-              <rect key={`${x}-${y}`} className={color} x={x} y={y} width="1.02" height="1.02" />
-            ))}
-          </svg>
-        </div>
+        <HandArt />
       </div>
     </section>
   );
@@ -314,53 +304,62 @@ function Hero() {
 
 function Projects() {
   return (
-    <section className="section" id="proyectos">
-      <div className="container">
-        <div className="sectionHeader">
-          <h2>Trabajos que están online</h2>
-          <p>
-            Algunos los hicimos de forma directa y otros junto a agencias que nos
-            sumaron para la parte técnica. Entrá y probalos.
-          </p>
-        </div>
+    <section id="proyectos">
+      <div className="container projectsIntro">
+        <h2 className="display">Trabajos que están online</h2>
+        <p>
+          Algunos los hicimos de forma directa y otros junto a agencias que nos
+          sumaron para la parte técnica. Entrá y probalos.
+        </p>
+      </div>
 
-        <div className="projectGrid">
-          {featuredProjects.map((project) => (
+      <div className="projectStack">
+        {featuredProjects.map((project) => (
+          <article className={`projectPanel ${project.tone}`} key={project.name}>
             <a
-              className="project"
-              key={project.name}
+              className="container projectLink"
               href={project.href}
               target="_blank"
               rel="noreferrer"
             >
+              <div className="projectText">
+                <h3>{project.name}</h3>
+                <p>{project.text}</p>
+                <p className="projectTech">{project.tech}</p>
+                <span className="visit">
+                  Ver el sitio
+                  <ArrowUpRight size={24} aria-hidden="true" />
+                </span>
+              </div>
               <Image
                 src={project.preview}
                 alt={`Página de inicio de ${project.name}`}
-                width={960}
-                height={600}
-                sizes="(max-width: 760px) 92vw, 760px"
+                width={project.width}
+                height={project.height}
+                sizes="(max-width: 900px) 92vw, 760px"
               />
-              <h3>
-                {project.name}
-                <ArrowUpRight size={22} aria-hidden="true" />
-              </h3>
-              <p>{project.text}</p>
-              <p className="tech">{project.tech}</p>
             </a>
-          ))}
-        </div>
+          </article>
+        ))}
+      </div>
 
-        <h3 className="moreTitle">También participamos en</h3>
-        <ul className="moreProjects">
+      <div className="container moreProjects">
+        <h3>También participamos en</h3>
+        <ul>
           {secondaryProjects.map((project) => (
             <li key={project.name}>
               <a href={project.href} target="_blank" rel="noreferrer">
-                <Image src={project.preview} alt="" width={192} height={120} />
+                <Image
+                  src={project.preview}
+                  alt=""
+                  width={960}
+                  height={600}
+                  sizes="(max-width: 700px) 38vw, 380px"
+                />
                 <span>
                   <strong>{project.name}</strong>
                   {project.text}
                 </span>
-                <ArrowUpRight size={22} aria-hidden="true" />
               </a>
             </li>
           ))}
@@ -372,37 +371,37 @@ function Projects() {
 
 function Services() {
   return (
-    <section className="section servicesSection" id="servicios">
-      <div className="container split">
-        <h2>Qué podemos hacer por vos</h2>
-        <dl className="serviceList">
-          {services.map((service) => (
-            <div key={service.title}>
-              <dt>{service.title}</dt>
-              <dd>{service.text}</dd>
+    <section className="servicesSection" id="servicios">
+      <h2 className="container display">Qué hacemos</h2>
+      <ul>
+        {services.map((service) => (
+          <li key={service.title}>
+            <div className="container serviceRow">
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
             </div>
-          ))}
-        </dl>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 function CustomProducts() {
   return (
-    <section className="section appsSection" id="aplicaciones">
-      <div className="container split">
-        <div>
-          <h2>¿Lo manejás con planillas y mensajes? Puede ser una aplicación.</h2>
+    <section className="appsSection" id="aplicaciones">
+      <div className="container appsGrid">
+        <div className="appsCopy">
+          <h2 className="display">¿Lo manejás con planillas y mensajes?</h2>
           <p className="lead">
-            Cuando una web no alcanza, armamos el sistema completo: usuarios,
+            Puede ser una aplicación. Armamos el sistema completo: usuarios,
             permisos, pagos, reportes y lo que haga falta conectar.
           </p>
           <a className="button light" href={projectFormHref}>
             Quiero pensar una app
           </a>
         </div>
-        <ul className="appList">
+        <ul className="appTiles">
           {customProducts.map((product) => (
             <li key={product}>{product}</li>
           ))}
@@ -414,10 +413,12 @@ function CustomProducts() {
 
 function About() {
   return (
-    <section className="section" id="acerca">
-      <div className="container split">
-        <h2>Programación, diseño, foto y video en un mismo equipo</h2>
-        <div className="prose">
+    <section className="aboutSection" id="acerca">
+      <div className="container">
+        <h2 className="display">
+          Programación, diseño, foto y video. Un solo equipo.
+        </h2>
+        <div className="aboutText">
           <p>
             En Juntando Pixels trabajamos desarrolladores, diseñadores gráficos,
             fotógrafos y gente de video. No tenés que coordinar a cuatro
@@ -427,7 +428,7 @@ function About() {
             Sumamos solo lo que hace falta: a veces es una web completa con fotos y
             textos, y a veces es arreglar un checkout que no funciona.
           </p>
-          <p className="tech">
+          <p>
             Trabajamos con Next.js, React, TypeScript, Node.js, WordPress y
             WooCommerce.
           </p>
@@ -469,18 +470,18 @@ const mateColors: Record<string, string> = {
 
 function NameStory() {
   return (
-    <section className="section nameSection" id="nombre">
-      <div className="container split nameGrid">
+    <section className="nameSection" id="nombre">
+      <div className="container nameGrid">
         <svg viewBox="0 0 12 16" role="img" aria-label="Un mate dibujado con pixels">
           {matePixels.flatMap((row, y) =>
             [...row].map((cell, x) =>
               cell === "." ? null : (
                 <rect
                   key={`${x}-${y}`}
-                  x={x + 0.04}
-                  y={y + 0.04}
-                  width="0.92"
-                  height="0.92"
+                  x={x}
+                  y={y}
+                  width="1.02"
+                  height="1.02"
                   fill={mateColors[cell]}
                 />
               )
@@ -488,7 +489,7 @@ function NameStory() {
           )}
         </svg>
         <div className="prose">
-          <h2>¿Por qué Pixels y no Píxeles?</h2>
+          <h2 className="display">¿Por qué Pixels y no Píxeles?</h2>
           <p>La respuesta corta: porque nos gustó más.</p>
           <p>
             La larga: tiene ese toque spanglish que nos representa bastante bien,
@@ -507,10 +508,10 @@ function NameStory() {
 
 function WorkProcess() {
   return (
-    <section className="section" id="proceso">
+    <section className="processSection" id="proceso">
       <div className="container">
-        <h2>Cómo trabajamos</h2>
-        <ol className="processList">
+        <h2 className="display">Cómo trabajamos</h2>
+        <ol>
           {process.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>
@@ -525,19 +526,18 @@ function WorkProcess() {
 
 function FinalCta() {
   return (
-    <section className="section contactSection" id="contacto">
-      <div className="container split">
-        <h2>¿Qué tenés en mente?</h2>
-        <div>
-          <p className="lead">
-            No hace falta que lo tengas resuelto. Contanos la idea y te decimos
-            cómo la encararíamos.
-          </p>
-          <ContactButtons />
-          <a className="contactEmail" href={contactHref}>
-            {email}
-          </a>
-        </div>
+    <section className="contactSection" id="contacto">
+      <PixelBoard />
+      <div className="container contactContent">
+        <h2 className="display">¿Qué tenés en mente?</h2>
+        <p className="lead">
+          No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo
+          la encararíamos.
+        </p>
+        <ContactButtons />
+        <a className="contactEmail" href={contactHref}>
+          {email}
+        </a>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ContactForm from "../ContactForm";
+import HandArt from "../HandArt";
 import { email } from "../site";
 
 export const metadata: Metadata = {
@@ -32,8 +33,8 @@ export default function ConsultaPage() {
           </Link>
         </div>
       </header>
-      <main className="container consultGrid">
-        <div>
+      <main className="consultGrid">
+        <div className="consultAside">
           <h1>Contanos tu idea</h1>
           <p className="lead">
             Con estos datos ya podemos darte una primera respuesta. Si hay algo que
@@ -42,6 +43,7 @@ export default function ConsultaPage() {
           <p>
             También podés escribirnos a <a href={`mailto:${email}`}>{email}</a>.
           </p>
+          <HandArt />
         </div>
         <ContactForm email={email} />
       </main>

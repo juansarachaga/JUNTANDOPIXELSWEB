@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { siteUrl } from "./site";
 
-const figtree = Figtree({ subsets: ["latin"], display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], display: "swap", variable: "--font-text" });
+const gabarito = Gabarito({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -95,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" className={figtree.className}>
+    <html lang="es-AR" className={`${figtree.variable} ${gabarito.variable}`}>
       <body>
         {googleAnalyticsId ? (
           <>
