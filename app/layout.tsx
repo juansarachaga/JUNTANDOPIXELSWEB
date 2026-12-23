@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff"
+  themeColor: "#101d39"
 };
 
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;

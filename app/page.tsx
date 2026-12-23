@@ -233,7 +233,7 @@ function Header() {
     <header className="siteHeader">
       <div className="container headerRow">
         <a className="brand" href="#inicio" aria-label="Juntando Pixels, inicio">
-          <Image src="/juntando-pixels-logo-clean.png" alt="" width={103} height={60} priority />
+          <Image src="/juntando-pixels-logo-light.png" alt="" width={103} height={60} priority />
         </a>
         <nav className="desktopNav" aria-label="Navegación principal">
           {navItems.map((item) => (

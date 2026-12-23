@@ -3,45 +3,66 @@ import { handPath } from "./hand";
 const colors = {
   o: "#ff7a14",
   y: "#ffc91f",
-  g: "#2fd074",
+  g: "#22b460",
   w: "#ffffff",
-  c: "#2f8dff",
-  v: "#9a63e8"
+  b: "#2f8dff",
+  v: "#8a4fe0"
 };
 
 type Color = keyof typeof colors;
 
-// [columna, fila, color] desde el pixel que sostiene la mano: sueltos arriba,
-// cada vez más juntos al llegar a los dedos.
-const pixels: [number, number, Color][] = [
-  [0, 1, "y"], [1, 1, "g"], [2, 1, "w"],
-  [-1, 2, "g"], [0, 2, "v"], [1, 2, "w"], [2, 2, "y"], [3, 2, "o"],
-  [-1, 3, "w"], [0, 3, "o"], [2, 3, "c"], [3, 3, "g"],
-  [-2, 4, "y"], [1, 4, "y"], [3, 4, "v"], [4, 4, "w"],
-  [-1, 5, "c"], [1, 5, "g"], [4, 5, "o"],
-  [-4, 6, "g"], [0, 6, "w"], [2, 6, "o"], [5, 6, "y"],
-  [-2, 7, "o"], [3, 7, "w"],
-  [-5, 8, "v"], [0, 8, "y"], [5, 8, "g"]
+const unit = 49.5;
+
+// El bloque ya armado que sostiene la mano, de arriba hacia abajo.
+const block = ["yob", "gvw", "obg"];
+
+// Pixels que van llegando: [x, y, tamaño, color], en unidades de la grilla y
+// medidos desde la esquina superior izquierda del bloque.
+const loose: [number, number, number, Color][] = [
+  [0, -1.25, 1, "g"], [1.25, -1.5, 1, "w"], [2.5, -1.25, 1, "y"],
+  [-1.25, -1.75, 0.75, "o"], [3.9, -2, 0.75, "b"],
+  [0.25, -2.75, 0.75, "v"], [2.25, -3, 0.75, "o"],
+  [-2.5, -2.9, 0.5, "w"], [-0.9, -3.6, 0.5, "y"], [1.3, -3.9, 0.5, "b"], [3.6, -3.6, 0.5, "g"],
+  [5.1, -3.3, 0.5, "w"],
+  [-3.9, -4.3, 0.36, "b"], [-2.2, -4.7, 0.36, "g"], [0.1, -5, 0.36, "o"], [2.6, -4.9, 0.36, "w"],
+  [4.6, -4.8, 0.36, "y"], [-5.4, -3.2, 0.36, "v"],
+  [-5, -5.7, 0.24, "y"], [-3.2, -6.1, 0.24, "w"], [-1, -6.3, 0.24, "b"], [1.5, -6.2, 0.24, "g"],
+  [3.6, -6.2, 0.24, "o"], [5.5, -5.8, 0.24, "b"]
 ];
 
-const unit = 49.5;
+const originX = 333;
+const originY = 371.5;
 
 export default function HandArt() {
   return (
     <svg className="handArt" viewBox="0 0 640 860" aria-hidden="true">
       <path d={handPath} transform="translate(0 110) scale(1.5)" fill="#fff" fillRule="evenodd" />
-      <rect className="pixel" x="333" y="421" width="99" height="99" fill={colors.o} />
-      {pixels.map(([column, row, color]) => (
-        <rect
-          key={`${column},${row}`}
-          className="pixel"
-          style={{ animationDelay: `${row * 85 + (column + 5) * 14}ms` }}
-          x={333 + column * unit}
-          y={421 - row * unit}
-          width={unit + 0.4}
-          height={unit + 0.4}
-          fill={colors[color]}
-        />
+      {block.flatMap((line, row) =>
+        [...line].map((color, column) => (
+          <rect
+            key={`${column},${row}`}
+            className="pixel"
+            style={{ animationDelay: `${(2 - row) * 120 + column * 50}ms` }}
+            x={originX + column * unit}
+            y={originY + row * unit}
+            width={unit + 0.4}
+            height={unit + 0.4}
+            fill={colors[color as Color]}
+          />
+        ))
+      )}
+      {loose.map(([x, y, size, color], index) => (
+        <g key={index} className="pixel" style={{ animationDelay: `${420 + index * 32}ms` }}>
+          <rect
+            className="drift"
+            style={{ animationDelay: `${-index * 0.7}s` }}
+            x={originX + x * unit}
+            y={originY + y * unit}
+            width={size * unit}
+            height={size * unit}
+            fill={colors[color]}
+          />
+        </g>
       ))}
     </svg>
   );
