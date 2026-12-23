@@ -744,7 +744,7 @@ img {
 .eyes {
   transform-origin: 50% 50%;
   transform-box: fill-box;
-  animation: blink 6s infinite;
+  animation: blink 8s infinite;
 }
 
 .pupils {
@@ -753,26 +753,26 @@ img {
 }
 
 .guideLauncher .mascot {
-  animation: float 5s ease-in-out infinite alternate;
+  animation: float 7s ease-in-out infinite alternate;
 }
 
 .guideLauncher .happy,
 .guideTop .happy {
-  animation: hop 450ms ease-out 2;
+  animation: hop 450ms ease-out;
 }
 
 @keyframes float {
   from {
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0) rotate(-1deg);
   }
   to {
-    transform: translateY(-7px) rotate(3deg);
+    transform: translateY(-3px) rotate(1deg);
   }
 }
 
 @keyframes hop {
   40% {
-    transform: translateY(-10px) scale(1.05, 0.97);
+    transform: translateY(-4px);
   }
   100% {
     transform: translateY(0);
@@ -780,10 +780,10 @@ img {
 }
 
 @keyframes blink {
-  0%, 95%, 100% {
+  0%, 96%, 100% {
     transform: scaleY(1);
   }
-  97.5% {
+  98% {
     transform: scaleY(0.08);
   }
 }
@@ -986,14 +986,14 @@ img {
   position: absolute;
   right: 14px;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  --mid: 1.4;
-  --big: 1.8;
+  --mid: 1.15;
+  --big: 1.3;
   width: 80px;
-  animation: fly 24s linear forwards;
+  animation: fly 30s linear forwards;
 }
 
 .idleBalloon .mascot {
-  animation: sway 3.6s ease-in-out infinite alternate;
+  animation: sway 6s ease-in-out infinite alternate;
 }
 
 /* Sale de la esquina, se va por la izquierda, vuelve más abajo y aterriza. */
@@ -1020,10 +1020,10 @@ img {
 
 @keyframes sway {
   from {
-    transform: translateY(-3px) rotate(-4deg);
+    transform: translateY(-2px) rotate(-2deg);
   }
   to {
-    transform: translateY(3px) rotate(4deg);
+    transform: translateY(2px) rotate(2deg);
   }
 }
 
@@ -1282,12 +1282,12 @@ img {
 @media (max-width: 640px) {
   .guideLauncher,
   .idleBalloon {
-    width: 56px;
+    width: 46px;
   }
 
   .idleBalloon {
-    --mid: 1.15;
-    --big: 1.3;
+    --mid: 1;
+    --big: 1;
   }
 
   .guide {
