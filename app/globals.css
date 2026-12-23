@@ -736,24 +736,24 @@ img {
 
 .mascot svg {
   position: absolute;
-  top: 19%;
-  left: 17%;
-  width: 60%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .eyes {
   transform-origin: 50% 50%;
   transform-box: fill-box;
-  animation: blink 4.5s infinite;
+  animation: blink 6s infinite;
 }
 
 .pupils {
-  transform: translate(calc(var(--look-x, 0) * 6px), calc(var(--look-y, 0) * 6px));
+  transform: translate(calc(var(--look-x, 0) * 4px), calc(var(--look-y, 0) * 4px));
   transition: transform 140ms ease-out;
 }
 
 .guideLauncher .mascot {
-  animation: float 3.4s ease-in-out infinite alternate;
+  animation: float 5s ease-in-out infinite alternate;
 }
 
 .guideLauncher .happy,
@@ -780,10 +780,10 @@ img {
 }
 
 @keyframes blink {
-  0%, 88%, 92%, 96%, 100% {
+  0%, 95%, 100% {
     transform: scaleY(1);
   }
-  90%, 94% {
+  97.5% {
     transform: scaleY(0.08);
   }
 }
@@ -986,6 +986,8 @@ img {
   position: absolute;
   right: 14px;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  --mid: 1.4;
+  --big: 1.8;
   width: 80px;
   animation: fly 24s linear forwards;
 }
@@ -1000,16 +1002,16 @@ img {
     transform: translate(0, 0) scale(1);
   }
   12% {
-    transform: translate(-6vw, -22vh) scale(1.8);
+    transform: translate(-6vw, -22vh) scale(var(--mid));
   }
   52% {
-    transform: translate(calc(-100vw - 80px), -58vh) scale(2.4);
+    transform: translate(calc(-100vw - 80px), -58vh) scale(var(--big));
   }
   52.01% {
-    transform: translate(calc(-100vw - 80px), -34vh) scale(2.4);
+    transform: translate(calc(-100vw - 80px), -34vh) scale(var(--big));
   }
   90% {
-    transform: translate(-8vw, -14vh) scale(1.6);
+    transform: translate(-8vw, -14vh) scale(var(--mid));
   }
   100% {
     transform: translate(0, 0) scale(1);
@@ -1278,6 +1280,43 @@ img {
 }
 
 @media (max-width: 640px) {
+  .guideLauncher,
+  .idleBalloon {
+    width: 56px;
+  }
+
+  .idleBalloon {
+    --mid: 1.15;
+    --big: 1.3;
+  }
+
+  .guide {
+    max-height: min(540px, max(72dvh, 460px), 100dvh - 28px);
+  }
+
+  .guideTop {
+    padding-block: 7px;
+  }
+
+  .guideTop .mascot {
+    width: 34px;
+  }
+
+  .guideLog {
+    padding: 14px 14px 4px;
+  }
+
+  .guideOptions,
+  .guideEnd {
+    gap: 7px;
+    padding: 12px 14px 14px;
+  }
+
+  .guide .guideOptions button {
+    padding-inline: 12px;
+    font-size: 0.92rem;
+  }
+
   .bento,
   .projectGrid,
   .formGrid,

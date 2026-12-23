@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Mascot from "./Mascot";
 
 const idleTime = 30000;
@@ -11,11 +11,11 @@ type IdleBalloonProps = {
   onFlying: (flying: boolean) => void;
 };
 
-/** Tras 30 segundos sin actividad, JP sale de su esquina, da una vuelta y regresa. */
+/** Tras 30 segundos sin actividad, JP da una vuelta y regresa. Una sola vez por visita. */
 export default function IdleBalloon({ paused, onFlying }: IdleBalloonProps) {
   const [flying, setFlying] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const [flight, setFlight] = useState(0);
+  const flown = useRef(false);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -26,11 +26,15 @@ export default function IdleBalloon({ paused, onFlying }: IdleBalloonProps) {
 
     function wait() {
       window.clearTimeout(timer);
+      if (flown.current) {
+        return;
+      }
       timer = window.setTimeout(() => {
         if (document.hidden) {
           wait();
           return;
         }
+        flown.current = true;
         setLeaving(false);
         setFlying(true);
         onFlying(true);
@@ -50,7 +54,7 @@ export default function IdleBalloon({ paused, onFlying }: IdleBalloonProps) {
       window.clearTimeout(timer);
       activity.forEach((name) => window.removeEventListener(name, onActivity));
     };
-  }, [flight, paused, onFlying]);
+  }, [paused, onFlying]);
 
   if (!flying) {
     return null;
@@ -68,7 +72,6 @@ export default function IdleBalloon({ paused, onFlying }: IdleBalloonProps) {
           if (event.target === event.currentTarget) {
             setFlying(false);
             onFlying(false);
-            setFlight((current) => current + 1);
           }
         }}
       >
