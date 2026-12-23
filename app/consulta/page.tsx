@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import ContactForm from "../ContactForm";
-
-const email = "juntandopixels@gmail.com";
+import { email } from "../site";
 
 export const metadata: Metadata = {
   title: "Consulta de proyecto | Juntando Pixels",
@@ -21,51 +20,31 @@ export const metadata: Metadata = {
 
 export default function ConsultaPage() {
   return (
-    <main className="consultPage">
-      <header className="consultHeader">
-        <Link href="/" className="consultBrand" aria-label="Volver a Juntando Pixels">
-          <Image
-            src="/juntando-pixels-logo-clean.png"
-            alt="Juntando Pixels"
-            width={172}
-            height={100}
-          />
-        </Link>
-        <div className="consultHeaderActions">
-          <Link className="button secondaryDark" href="/">
-            <ArrowLeft size={18} aria-hidden="true" />
+    <>
+      <header className="siteHeader">
+        <div className="container headerRow">
+          <Link href="/" className="brand" aria-label="Juntando Pixels, inicio">
+            <Image src="/juntando-pixels-logo-clean.png" alt="" width={103} height={60} priority />
+          </Link>
+          <Link className="backLink" href="/">
+            <ArrowLeft size={20} aria-hidden="true" />
             Volver
           </Link>
-          <a className="button primary" href={`mailto:${email}`}>
-            <Mail size={18} aria-hidden="true" />
-            Email directo
-          </a>
         </div>
       </header>
-
-      <section className="consultHero">
-        <div className="container consultGrid">
-          <div className="consultCopy">
-            <p className="sectionKicker">Consulta de proyecto</p>
-            <h1>Contanos qué necesitás y armamos el próximo paso.</h1>
-            <p>
-              Este formulario sirve para ordenar la idea: aplicación, producto a
-              medida, web, tienda, contenido, fotos, identidad, hosting y
-              cualquier necesidad técnica.
-              Al finalizar queda armado un email listo para enviar a Juntando Pixels.
-            </p>
-            <div className="consultNotes">
-              <span>Sitios institucionales</span>
-              <span>Aplicaciones web</span>
-              <span>Tiendas online</span>
-              <span>Sistemas a medida</span>
-              <span>Contenido y soporte</span>
-            </div>
-          </div>
-
-          <ContactForm email={email} />
+      <main className="container consultGrid">
+        <div>
+          <h1>Contanos tu idea</h1>
+          <p className="lead">
+            Con estos datos ya podemos darte una primera respuesta. Si hay algo que
+            todavía no sabés, no pasa nada.
+          </p>
+          <p>
+            También podés escribirnos a <a href={`mailto:${email}`}>{email}</a>.
+          </p>
         </div>
-      </section>
-    </main>
+        <ContactForm email={email} />
+      </main>
+    </>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Clipboard, Mail, Send } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { whatsappHref, whatsappNumber } from "./site";
 
 type ContactFormProps = {
   email: string;
@@ -41,6 +43,7 @@ const needs = [
 ];
 
 export default function ContactForm({ email }: ContactFormProps) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
   const [draft, setDraft] = useState<MailDraft | null>(null);
   const [copied, setCopied] = useState(false);
@@ -65,10 +68,8 @@ export default function ContactForm({ email }: ContactFormProps) {
     window.setTimeout(() => setCopied(false), 2200);
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
+  function readForm(form: HTMLFormElement) {
+    const formData = new FormData(form);
     const name = String(formData.get("name") || "").trim();
     const clientEmail = String(formData.get("email") || "").trim();
     const phone = String(formData.get("phone") || "").trim();
@@ -92,6 +93,24 @@ export default function ContactForm({ email }: ContactFormProps) {
       "",
       "Enviado desde el formulario de juntandopixels."
     ].join("\n");
+
+    return { name, clientEmail, phone, projectType, timeline, message, subject, body };
+  }
+
+  function sendByWhatsApp() {
+    const form = formRef.current;
+    if (!form || !form.reportValidity()) {
+      return;
+    }
+
+    window.open(whatsappHref(readForm(form).body), "_blank", "noopener");
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const { name, clientEmail, phone, projectType, timeline, message, subject, body } =
+      readForm(event.currentTarget);
 
     const href = `mailto:${email}?subject=${encodeURIComponent(
       subject
@@ -153,19 +172,7 @@ export default function ContactForm({ email }: ContactFormProps) {
   }
 
   return (
-    <form className="projectForm" id="formulario" onSubmit={handleSubmit}>
-      <div className="formHeader">
-        <div>
-          <span>Consulta guiada</span>
-          <h3>Contanos qué necesitás construir</h3>
-        </div>
-        <Mail size={24} aria-hidden="true" />
-      </div>
-      <p className="formIntro">
-        Completá estos datos y te dejamos el email armado. Si el navegador no abre
-        tu correo, vas a poder copiar la consulta con un toque.
-      </p>
-
+    <form className="projectForm" id="formulario" ref={formRef} onSubmit={handleSubmit}>
       <div className="formGrid">
         <label>
           <span>Nombre</span>
@@ -176,7 +183,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           <input name="email" type="email" autoComplete="email" required />
         </label>
         <label>
-          <span>WhatsApp</span>
+          <span>WhatsApp (opcional)</span>
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
         <label>
@@ -195,7 +202,7 @@ export default function ContactForm({ email }: ContactFormProps) {
       </div>
 
       <fieldset>
-        <legend>Qué necesitás sumar</legend>
+        <legend>¿Qué más necesitás? (opcional)</legend>
         <div className="needGrid">
           {needs.map((need) => (
             <label className="checkOption" key={need}>
@@ -211,7 +218,7 @@ export default function ContactForm({ email }: ContactFormProps) {
       </fieldset>
 
       <label>
-        <span>Plazo ideal</span>
+        <span>Plazo ideal (opcional)</span>
         <input name="timeline" type="text" placeholder="Ej: este mes, 30 días, sin apuro" />
       </label>
 
@@ -230,10 +237,12 @@ export default function ContactForm({ email }: ContactFormProps) {
           {status === "sending" ? "Enviando..." : "Enviar consulta"}
           <Send size={18} aria-hidden="true" />
         </button>
-        <a className="button secondaryDark" href={`mailto:${email}`}>
-          {email}
-          <Mail size={18} aria-hidden="true" />
-        </a>
+        {whatsappNumber ? (
+          <button className="button secondary" type="button" onClick={sendByWhatsApp}>
+            <WhatsAppIcon />
+            Enviar por WhatsApp
+          </button>
+        ) : null}
       </div>
 
       {status !== "idle" ? (
@@ -262,7 +271,7 @@ export default function ContactForm({ email }: ContactFormProps) {
               Abrir email
               <Mail size={18} aria-hidden="true" />
             </a>
-            <button className="button secondaryDark" type="button" onClick={copyDraft}>
+            <button className="button secondary" type="button" onClick={copyDraft}>
               {copied ? "Copiado" : "Copiar consulta"}
               <Clipboard size={18} aria-hidden="true" />
             </button>

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { siteUrl } from "./site";
 
-const siteUrl = "https://juntandopixels.com";
+const figtree = Figtree({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -81,7 +83,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   width: "device-width",
-  initialScale: 1
+  initialScale: 1,
+  themeColor: "#ffffff"
 };
 
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
@@ -92,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR">
+    <html lang="es-AR" className={figtree.className}>
       <body>
         {googleAnalyticsId ? (
           <>

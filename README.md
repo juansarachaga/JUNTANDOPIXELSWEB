@@ -34,3 +34,12 @@ CONTACT_FROM_EMAIL=Juntando Pixels <mail@tu-dominio.com>
 ```
 
 `CONTACT_FROM_EMAIL` debe pertenecer a un dominio verificado en Resend.
+
+## WhatsApp
+
+Los botones de WhatsApp aparecen al definir el numero en `app/site.ts` o en la
+variable `NEXT_PUBLIC_WHATSAPP_NUMBER` (formato internacional, solo digitos).
+
+## Volver a la version anterior
+
+El tag `antes-del-rediseno` apunta al sitio tal como estaba antes del rediseño.
