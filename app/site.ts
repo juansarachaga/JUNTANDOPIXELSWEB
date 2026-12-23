@@ -6,7 +6,7 @@ export const email = "juntandopixels@gmail.com";
  * Mientras esté vacío, los botones de WhatsApp no se muestran.
  */
 export const whatsappNumber = (
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5492216427311"
 ).replace(/\D/g, "");
 
 export function whatsappHref(text: string) {
