@@ -38,6 +38,10 @@ remitente de prueba de Resend, que unicamente entrega al email con el que se
 creo la cuenta: tiene que ser el mismo que recibe las consultas. Para usar otro
 remitente hay que verificar el dominio en Resend.
 
+Contra el spam, `app/api/contact/spam.ts` frena envios desde otros sitios, con el
+campo oculto completo, en menos de 3 segundos o mas de 5 en 10 minutos por IP
+(en cada instancia). Los frenados quedan en los logs de Vercel, sin datos personales.
+
 ## WhatsApp
 
 Los botones de WhatsApp aparecen al definir el numero en `app/site.ts` o en la

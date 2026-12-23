@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { spamReason } from "./spam";
 
 const fallbackEmail = "juntandopixels@gmail.com";
 
@@ -10,12 +11,12 @@ type ContactPayload = {
   needs?: string[];
   timeline?: string;
   message?: string;
-  subject?: string;
-  body?: string;
+  trap?: string;
+  elapsed?: number;
 };
 
-function clean(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
+function clean(value: unknown, limit: number) {
+  return typeof value === "string" ? value.trim().slice(0, limit) : "";
 }
 
 function isEmail(value: string) {
@@ -66,11 +67,28 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = clean(payload.name);
-  const clientEmail = clean(payload.email);
-  const message = clean(payload.message);
-  const subject = clean(payload.subject) || `Consulta digital - ${name || "Nuevo proyecto"}`;
-  const body = clean(payload.body);
+  if (!payload || typeof payload !== "object") {
+    return NextResponse.json(
+      { ok: false, message: "No pudimos leer los datos del formulario." },
+      { status: 400 }
+    );
+  }
+
+  const reason = spamReason(request, payload.trap, payload.elapsed);
+
+  if (reason) {
+    console.warn("Formulario: envío frenado por el filtro.", reason);
+    // Nunca simular éxito: si era una persona, conserva sus datos y puede reintentar.
+    return NextResponse.json(
+      { ok: false, fallback: true, message: "No pudimos enviar la consulta." },
+      { status: reason === "demasiados envíos" ? 429 : 400 }
+    );
+  }
+
+  const name = clean(payload.name, 100).replace(/\s+/g, " ");
+  const clientEmail = clean(payload.email, 200);
+  const message = clean(payload.message, 5000);
+  const subject = `Consulta digital - ${name}`;
 
   if (!name || !clientEmail || !message || !isEmail(clientEmail)) {
     return NextResponse.json(
@@ -84,25 +102,23 @@ export async function POST(request: Request) {
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL || "Juntando Pixels <onboarding@resend.dev>";
 
-  const details =
-    body ||
-    [
-      "Hola Juntando Pixels, quiero consultar por un proyecto.",
-      "",
-      `Nombre: ${name}`,
-      `Email: ${clientEmail}`,
-      `Telefono / WhatsApp: ${clean(payload.phone) || "-"}`,
-      `Tipo de proyecto: ${clean(payload.projectType) || "-"}`,
-      `Necesidades: ${
-        Array.isArray(payload.needs) && payload.needs.length
-          ? payload.needs.map(clean).filter(Boolean).join(", ")
-          : "-"
-      }`,
-      `Plazo ideal: ${clean(payload.timeline) || "-"}`,
-      "",
-      "Detalle del proyecto:",
-      message
-    ].join("\n");
+  const details = [
+    `Nombre: ${name}`,
+    `Email: ${clientEmail}`,
+    `Teléfono / WhatsApp: ${clean(payload.phone, 40) || "-"}`,
+    `Tipo de proyecto: ${clean(payload.projectType, 80) || "-"}`,
+    `Necesidades: ${
+      Array.isArray(payload.needs)
+        ? payload.needs.slice(0, 15).map((need) => clean(need, 60)).filter(Boolean).join(", ") || "-"
+        : "-"
+    }`,
+    `Plazo ideal: ${clean(payload.timeline, 120) || "-"}`,
+    "",
+    "Detalle del proyecto:",
+    message,
+    "",
+    "Enviado desde el formulario de juntandopixels."
+  ].join("\n");
 
   if (!apiKey) {
     console.error("Formulario: falta RESEND_API_KEY.");

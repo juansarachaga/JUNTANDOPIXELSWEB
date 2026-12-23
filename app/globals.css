@@ -1097,6 +1097,14 @@ img {
   outline-offset: 0;
 }
 
+.projectForm .formTrap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .projectForm textarea {
   resize: vertical;
 }

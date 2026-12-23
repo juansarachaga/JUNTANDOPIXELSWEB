@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Clipboard, Mail, Send } from "lucide-react";
 import { track } from "./track";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -48,6 +48,12 @@ const needs = [
 
 export default function ContactForm({ email }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
+
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
   const [draft, setDraft] = useState<MailDraft | null>(null);
   const [copied, setCopied] = useState(false);
@@ -141,8 +147,8 @@ export default function ContactForm({ email }: ContactFormProps) {
           needs: selectedNeeds,
           timeline,
           message,
-          subject,
-          body
+          trap: String(new FormData(form).get("confirmar_dato") || ""),
+          elapsed: Math.round(performance.now() - openedAt.current)
         })
       });
 
@@ -180,15 +186,15 @@ export default function ContactForm({ email }: ContactFormProps) {
       <div className="formGrid">
         <label>
           <span>Nombre</span>
-          <input name="name" type="text" autoComplete="name" required />
+          <input name="name" type="text" maxLength={100} autoComplete="name" required />
         </label>
         <label>
           <span>Email</span>
-          <input name="email" type="email" autoComplete="email" required />
+          <input name="email" type="email" maxLength={200} autoComplete="email" required />
         </label>
         <label>
           <span>WhatsApp (opcional)</span>
-          <input name="phone" type="tel" autoComplete="tel" />
+          <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
         </label>
         <label>
           <span>Tipo de proyecto</span>
@@ -223,18 +229,24 @@ export default function ContactForm({ email }: ContactFormProps) {
 
       <label>
         <span>Plazo ideal (opcional)</span>
-        <input name="timeline" type="text" placeholder="Ej: este mes, 30 días, sin apuro" />
+        <input name="timeline" type="text" maxLength={120} placeholder="Ej: este mes, 30 días, sin apuro" />
       </label>
 
       <label>
         <span>Contanos un poco más</span>
         <textarea
           name="message"
+          maxLength={5000}
           rows={5}
           placeholder="Objetivo del sitio, páginas necesarias, referencias, si ya tenés logo/fotos, formas de pago, envíos, integraciones..."
           required
         />
       </label>
+
+      {/* Trampa para bots: invisible para las personas y los lectores de pantalla. */}
+      <div className="formTrap" aria-hidden="true">
+        <input name="confirmar_dato" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <div className="formActions">
         <button className="button primary" type="submit" disabled={status === "sending"}>
