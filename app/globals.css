@@ -737,6 +737,65 @@ img {
   color: #fff;
 }
 
+/* Globo que pasa cuando nadie toca la página */
+
+.idleSky {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 500ms;
+}
+
+.idleSky.leaving {
+  opacity: 0;
+}
+
+.idleBalloon {
+  --size: clamp(130px, 17vw, 230px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  animation: fly 18s linear forwards;
+}
+
+.idleSky.back .idleBalloon {
+  animation-name: flyBack;
+}
+
+.idleBalloon img {
+  animation: sway 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  from {
+    transform: translate(calc(var(--size) * -1.2), 62vh);
+  }
+  to {
+    transform: translate(calc(100vw + var(--size) * 0.2), 6vh);
+  }
+}
+
+@keyframes flyBack {
+  from {
+    transform: translate(calc(100vw + var(--size) * 0.2), 62vh);
+  }
+  to {
+    transform: translate(calc(var(--size) * -1.2), 6vh);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(-12px) rotate(-4deg);
+  }
+  to {
+    transform: translateY(12px) rotate(4deg);
+  }
+}
+
 /* Consulta */
 
 .consultGrid {

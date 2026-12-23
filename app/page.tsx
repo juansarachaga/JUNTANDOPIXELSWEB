@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
+import IdleBalloon from "./IdleBalloon";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -150,6 +151,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
+      <IdleBalloon />
       {whatsappNumber ? (
         <a
           className="whatsappFloat"
