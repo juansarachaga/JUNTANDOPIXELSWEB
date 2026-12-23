@@ -42,4 +42,5 @@ variable `NEXT_PUBLIC_WHATSAPP_NUMBER` (formato internacional, solo digitos).
 
 ## Volver a la version anterior
 
-El tag `antes-del-rediseno` apunta al sitio tal como estaba antes del rediseño.
+El commit `c12ee9e` es el sitio tal como estaba antes del rediseño. Para volver,
+revertir en `main` los commits posteriores, o usar Instant Rollback en Vercel.
