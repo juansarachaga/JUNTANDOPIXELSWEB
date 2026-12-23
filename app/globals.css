@@ -744,14 +744,46 @@ img {
 .eyes {
   transform-origin: 50% 50%;
   transform-box: fill-box;
-  animation: blink 5s infinite;
+  animation: blink 4.5s infinite;
+}
+
+.pupils {
+  transform: translate(calc(var(--look-x, 0) * 6px), calc(var(--look-y, 0) * 6px));
+  transition: transform 140ms ease-out;
+}
+
+.guideLauncher .mascot {
+  animation: float 3.4s ease-in-out infinite alternate;
+}
+
+.guideLauncher .happy,
+.guideTop .happy {
+  animation: hop 450ms ease-out 2;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(3deg);
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-10px) scale(1.05, 0.97);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes blink {
-  0%, 94%, 100% {
+  0%, 88%, 92%, 96%, 100% {
     transform: scaleY(1);
   }
-  97% {
+  90%, 94% {
     transform: scaleY(0.08);
   }
 }
