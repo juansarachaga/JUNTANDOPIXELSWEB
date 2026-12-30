@@ -441,7 +441,7 @@ function Questions() {
       <h2>Preguntas frecuentes</h2>
       <div>
         {questions.map((item, index) => (
-          <details key={item.question} open={index === 0}>
+          <details key={item.question} name="preguntas" open={index === 0}>
             <summary>
               <h3>{item.question}</h3>
               <Plus size={20} aria-hidden="true" />
