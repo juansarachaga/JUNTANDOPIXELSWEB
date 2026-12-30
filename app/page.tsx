@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Earth, Plus } from "lucide-react";
 import Guide from "./Guide";
-import FallingLetter from "./FallingLetter";
+import JoiningPixels from "./JoiningPixels";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import { Drawing, PixelIcon } from "./PixelArt";
@@ -516,11 +516,14 @@ function NameStory() {
   return (
     <section className="nameSection" id="nombre">
       <div className="container nameGrid">
-        <div>
-          <h2>¿Por qué Juntando Pixels y no Juntando Píxeles?</h2>
-          <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
+        <div className="nameTitle">
+          <h2>
+            ¿Por qué Juntando Pixels y no Juntando Píxeles?
+          </h2>
+          <JoiningPixels />
         </div>
-        <div className="nameText">
+        <div>
+          <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
             La respuesta larga tiene un poco más de intención. Desde el principio
             quisimos un nombre que sonara moderno, cercano y con una mirada más
@@ -538,9 +541,6 @@ function NameStory() {
             Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.
           </p>
         </div>
-      </div>
-      <div className="container">
-        <FallingLetter />
       </div>
     </section>
   );

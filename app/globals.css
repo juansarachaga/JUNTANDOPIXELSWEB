@@ -726,104 +726,55 @@ main:focus {
 }
 
 .nameSection {
-  overflow: hidden;
-  padding-top: clamp(64px, 7vw, 104px);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(72px, 10vw, 150px);
   background: #b9d8ff;
   color: #0a1a3f;
 }
 
-/* Por encima de las letras que caen. */
 .nameGrid {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px clamp(40px, 7vw, 96px);
+  gap: 32px clamp(40px, 7vw, 96px);
 }
 
-.nameLead {
-  margin-top: 20px;
-  text-wrap: balance;
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-  line-height: 1.4;
+.nameTitle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
 }
 
-.nameText {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-  color: #1d325f;
-  font-size: 1.05rem;
-  line-height: 1.65;
-}
-
-.nameText strong {
-  color: #0a1a3f;
-}
-
-/* PÍXELES pierde la tilde y la segunda E, y queda PIXELS apoyado en el borde. */
-.fallingWord {
-  width: 100%;
-  display: block;
-  margin-top: clamp(56px, 7vw, 100px);
+.joining {
+  width: 190px;
   overflow: visible;
 }
 
-.fallingWord .lastS {
-  transform: translate(28px, 0);
+.joining rect {
+  transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.fallingWord .fallenE {
-  transform: translate(43px, 2px) rotate(90deg);
+.joining.loose rect {
+  transform: translate(var(--x), var(--y));
 }
 
-.fallingWord .fallenAccent {
-  transform: translate(45px, 5px);
+.nameGrid > div:last-child {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  color: #1d325f;
+  font-size: 1.08rem;
+  line-height: 1.7;
 }
 
-.fallingWord.whole .lastS {
-  transform: translate(34px, 0);
+.nameGrid .nameLead,
+.nameGrid strong {
+  color: #0a1a3f;
 }
 
-.fallingWord.whole .fallenE {
-  transform: translate(28px, 0) rotate(0deg);
-}
-
-.fallingWord.whole .fallenAccent {
-  transform: translate(7px, -2.4px);
-}
-
-.fallingWord.falling .fallenAccent {
-  animation: accentFalls 1200ms 500ms ease-in both;
-}
-
-.fallingWord.falling .fallenE {
-  animation: letterFalls 1100ms 1300ms both;
-}
-
-.fallingWord.falling .lastS {
-  animation: letterJoins 500ms 2100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes accentFalls {
-  0% { transform: translate(7px, -2.4px); }
-  45% { transform: translate(28px, -5px); animation-timing-function: ease-in; }
-  80% { transform: translate(43px, 5px); animation-timing-function: ease-out; }
-  90% { transform: translate(44px, 4px); animation-timing-function: ease-in; }
-  100% { transform: translate(45px, 5px); }
-}
-
-@keyframes letterFalls {
-  0% { transform: translate(28px, 0) rotate(0deg); animation-timing-function: ease-out; }
-  40% { transform: translate(36px, -7px) rotate(35deg); animation-timing-function: ease-in; }
-  80% { transform: translate(43px, 2px) rotate(90deg); animation-timing-function: ease-out; }
-  90% { transform: translate(43px, 1.3px) rotate(86deg); animation-timing-function: ease-in; }
-  100% { transform: translate(43px, 2px) rotate(90deg); }
-}
-
-@keyframes letterJoins {
-  from { transform: translate(34px, 0); }
-  to { transform: translate(28px, 0); }
+.nameGrid .nameLead {
+  font-size: 1.35rem;
+  line-height: 1.4;
 }
 
 /* Contacto y pie */
@@ -1513,7 +1464,7 @@ main:focus {
   }
 
   .nameSection {
-    padding-top: 56px;
+    padding-block: 56px;
   }
 
   .reviews {
@@ -1576,6 +1527,10 @@ main:focus {
   .pixelIcon {
     width: 34px;
     height: 34px;
+  }
+
+  .joining {
+    width: 130px;
   }
 
   .serviceList {
