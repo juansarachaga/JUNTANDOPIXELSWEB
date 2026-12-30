@@ -48,28 +48,3 @@ export function PixelIcon({ name }: { name: Drawing }) {
     </svg>
   );
 }
-
-const balloonWidths = [5, 9, 11, 13, 13, 13, 13, 13, 11, 9, 7, 5];
-const rainbow = "bbggyyyoooppv";
-
-/** El globo de la marca, pixel por pixel, con el lugar desde donde llega cada uno. */
-export const balloonPixels = [
-  ...balloonWidths.flatMap((width, y) =>
-    Array.from({ length: width }, (_, index) => {
-      const x = (13 - width) / 2 + index;
-      const eye = (y === 4 || y === 5 || y === 6) && ((x > 2 && x < 6) || (x > 6 && x < 10));
-      const pupil = (y === 5 || y === 6) && (x === 4 || x === 5 || x === 8 || x === 9);
-      return { x, y, color: pupil ? "k" : eye ? "w" : rainbow[Math.min(12, x)] };
-    })
-  ),
-  ...[4, 8].flatMap((x) => [12, 13].map((y) => ({ x, y, color: "m" }))),
-  ...[14, 15, 16].flatMap((y) =>
-    [4, 5, 6, 7, 8].map((x) => ({ x, y, color: (x + y) % 2 ? "m" : "n" }))
-  )
-].map((pixel, index) => ({
-  ...pixel,
-  fill: colors[pixel.color],
-  fromX: ((index * 37) % 23) - 11,
-  fromY: ((index * 53) % 19) - 9,
-  delay: (index * 29) % 700
-}));

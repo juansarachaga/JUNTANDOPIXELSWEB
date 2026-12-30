@@ -678,56 +678,152 @@ main:focus {
 
 /* El nombre */
 
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.reviews {
+  display: grid;
+  gap: 64px;
+  padding-block: clamp(24px, 3vw, 40px) clamp(64px, 8vw, 112px);
+}
+
+.clientLogo {
+  position: relative;
+  width: min(100%, 280px);
+  height: 220px;
+}
+
+.clientLogo img {
+  object-fit: contain;
+  object-position: left center;
+}
+
+.review figure,
+.review blockquote {
+  margin: 0;
+}
+
+.review blockquote {
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.review figcaption {
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.review strong {
+  display: block;
+  color: #fff;
+  font-family: var(--title);
+  font-size: 1.25rem;
+}
+
 .nameSection {
-  border-block: 1px solid var(--line);
-  padding-block: clamp(72px, 10vw, 150px);
+  overflow: hidden;
+  padding-top: clamp(64px, 7vw, 104px);
   background: #b9d8ff;
   color: #0a1a3f;
 }
 
+/* Por encima de las letras que caen. */
 .nameGrid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px clamp(40px, 7vw, 96px);
+  gap: 28px clamp(40px, 7vw, 96px);
 }
 
-.nameTitle {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
+.nameLead {
+  margin-top: 20px;
+  text-wrap: balance;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
 }
 
-.joining {
-  width: 190px;
-  overflow: visible;
-}
-
-.joining rect {
-  transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.joining.loose rect {
-  transform: translate(var(--x), var(--y));
-}
-
-.nameGrid > div:last-child {
+.nameText {
   display: grid;
   align-content: start;
-  gap: 18px;
+  gap: 16px;
   color: #1d325f;
-  font-size: 1.08rem;
-  line-height: 1.7;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
-.nameGrid .nameLead,
-.nameGrid strong {
+.nameText strong {
   color: #0a1a3f;
 }
 
-.nameGrid .nameLead {
-  font-size: 1.35rem;
-  line-height: 1.4;
+/* PÍXELES pierde la tilde y la segunda E, y queda PIXELS apoyado en el borde. */
+.fallingWord {
+  width: 100%;
+  display: block;
+  margin-top: clamp(56px, 7vw, 100px);
+  overflow: visible;
+}
+
+.fallingWord .lastS {
+  transform: translate(28px, 0);
+}
+
+.fallingWord .fallenE {
+  transform: translate(43px, 2px) rotate(90deg);
+}
+
+.fallingWord .fallenAccent {
+  transform: translate(45px, 5px);
+}
+
+.fallingWord.whole .lastS {
+  transform: translate(34px, 0);
+}
+
+.fallingWord.whole .fallenE {
+  transform: translate(28px, 0) rotate(0deg);
+}
+
+.fallingWord.whole .fallenAccent {
+  transform: translate(7px, -2.4px);
+}
+
+.fallingWord.falling .fallenAccent {
+  animation: accentFalls 1200ms 500ms ease-in both;
+}
+
+.fallingWord.falling .fallenE {
+  animation: letterFalls 1100ms 1300ms both;
+}
+
+.fallingWord.falling .lastS {
+  animation: letterJoins 500ms 2100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes accentFalls {
+  0% { transform: translate(7px, -2.4px); }
+  45% { transform: translate(28px, -5px); animation-timing-function: ease-in; }
+  80% { transform: translate(43px, 5px); animation-timing-function: ease-out; }
+  90% { transform: translate(44px, 4px); animation-timing-function: ease-in; }
+  100% { transform: translate(45px, 5px); }
+}
+
+@keyframes letterFalls {
+  0% { transform: translate(28px, 0) rotate(0deg); animation-timing-function: ease-out; }
+  40% { transform: translate(36px, -7px) rotate(35deg); animation-timing-function: ease-in; }
+  80% { transform: translate(43px, 2px) rotate(90deg); animation-timing-function: ease-out; }
+  90% { transform: translate(43px, 1.3px) rotate(86deg); animation-timing-function: ease-in; }
+  100% { transform: translate(43px, 2px) rotate(90deg); }
+}
+
+@keyframes letterJoins {
+  from { transform: translate(34px, 0); }
+  to { transform: translate(28px, 0); }
 }
 
 /* Contacto y pie */
@@ -1354,6 +1450,7 @@ main:focus {
   .appPanel,
   .teamGrid,
   .nameGrid,
+  .review,
   .contactInner,
   .consultGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -1416,7 +1513,16 @@ main:focus {
   }
 
   .nameSection {
-    padding-block: 56px;
+    padding-top: 56px;
+  }
+
+  .reviews {
+    padding-block: 0 64px;
+  }
+
+  .clientLogo {
+    width: 180px;
+    height: 140px;
   }
 
   .contactInner {
@@ -1470,10 +1576,6 @@ main:focus {
   .pixelIcon {
     width: 34px;
     height: 34px;
-  }
-
-  .joining {
-    width: 130px;
   }
 
   .serviceList {

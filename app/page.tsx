@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Earth, Plus } from "lucide-react";
 import Guide from "./Guide";
-import JoiningPixels from "./JoiningPixels";
+import FallingLetter from "./FallingLetter";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import { Drawing, PixelIcon } from "./PixelArt";
@@ -122,6 +122,17 @@ const projects = [
   }
 ];
 
+// Logos: PNG transparente, todo en blanco y recortado al borde, en public/logos-clientes.
+// El recuadro .clientLogo les da a todos el mismo espacio.
+const reviews = [
+  {
+    company: "Flores Adry",
+    name: "Ignacio",
+    logo: "/logos-clientes/flores-adry.png",
+    text: "Con Juan Pablo pasamos la web y los sistemas internos de Flores Adry a un hosting nuevo. Trabaja muy ordenado, documenta todo y siempre tiene una vuelta atrás lista por si algo sale mal. Nos dejó copias de seguridad automáticas que probamos y funcionan, y cada vez que hubo algo lo resolvió rápido. Lo recomiendo."
+  }
+];
+
 const process = [
   {
     title: "Entendemos el problema",
@@ -195,6 +206,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Projects />
+        <Reviews />
         <WorkProcess />
         <Team />
         <Questions />
@@ -412,6 +424,32 @@ function Projects() {
   );
 }
 
+function Reviews() {
+  return (
+    <section className="container reviews" aria-label="Opiniones de clientes">
+      {reviews.map((review) => (
+        <div className="review" key={review.company}>
+          <div className="clientLogo">
+            <Image
+              src={review.logo}
+              alt={review.company}
+              fill
+              sizes="(max-width: 640px) 180px, 280px"
+            />
+          </div>
+          <figure>
+            <blockquote>“{review.text}”</blockquote>
+            <figcaption>
+              <strong>{review.name}</strong>
+              {review.company}
+            </figcaption>
+          </figure>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function WorkProcess() {
   return (
     <section className="section container" id="proceso">
@@ -478,14 +516,11 @@ function NameStory() {
   return (
     <section className="nameSection" id="nombre">
       <div className="container nameGrid">
-        <div className="nameTitle">
-          <h2>
-            ¿Por qué Juntando Pixels y no Juntando Píxeles?
-          </h2>
-          <JoiningPixels />
-        </div>
         <div>
+          <h2>¿Por qué Juntando Pixels y no Juntando Píxeles?</h2>
           <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
+        </div>
+        <div className="nameText">
           <p>
             La respuesta larga tiene un poco más de intención. Desde el principio
             quisimos un nombre que sonara moderno, cercano y con una mirada más
@@ -503,6 +538,9 @@ function NameStory() {
             Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.
           </p>
         </div>
+      </div>
+      <div className="container">
+        <FallingLetter />
       </div>
     </section>
   );
