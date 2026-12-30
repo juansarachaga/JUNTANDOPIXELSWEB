@@ -35,7 +35,7 @@ export default function JoiningPixels() {
   return (
     <svg
       className={`joining${loose ? " loose" : ""}`}
-      viewBox="0 0 13 17"
+      viewBox="0 0 21 26"
       ref={ref}
       aria-hidden="true"
     >

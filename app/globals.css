@@ -726,54 +726,49 @@ main:focus {
 }
 
 .nameSection {
-  border-block: 1px solid var(--line);
-  padding-block: clamp(72px, 10vw, 150px);
-  background: #b9d8ff;
-  color: #0a1a3f;
+  overflow: hidden;
+  padding-block: clamp(72px, 8vw, 120px);
 }
 
 .nameGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px clamp(40px, 7vw, 96px);
-}
-
-.nameTitle {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px clamp(40px, 7vw, 104px);
+  align-items: center;
 }
 
 .joining {
-  width: 190px;
+  width: min(100%, 370px);
+  justify-self: center;
   overflow: visible;
 }
 
 .joining rect {
-  transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 1500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .joining.loose rect {
   transform: translate(var(--x), var(--y));
 }
 
-.nameGrid > div:last-child {
+.nameText {
+  position: relative;
+  z-index: 1;
   display: grid;
-  align-content: start;
-  gap: 18px;
-  color: #1d325f;
-  font-size: 1.08rem;
-  line-height: 1.7;
+  gap: 16px;
+  color: #d5e0f5;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
-.nameGrid .nameLead,
-.nameGrid strong {
-  color: #0a1a3f;
+.nameText h2,
+.nameText strong,
+.nameText .nameLead {
+  color: #fff;
 }
 
-.nameGrid .nameLead {
-  font-size: 1.35rem;
+.nameText .nameLead {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
   line-height: 1.4;
 }
 
@@ -1530,7 +1525,7 @@ main:focus {
   }
 
   .joining {
-    width: 130px;
+    width: 210px;
   }
 
   .serviceList {

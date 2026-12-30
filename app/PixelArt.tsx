@@ -49,27 +49,43 @@ export function PixelIcon({ name }: { name: Drawing }) {
   );
 }
 
-const balloonWidths = [5, 9, 11, 13, 13, 13, 13, 13, 11, 9, 7, 5];
-const rainbow = "bbggyyyoooppv";
+const balloonWidths = [
+  7, 11, 15, 17, 19, 21, 21, 21, 21, 21, 21, 19, 19, 17, 15, 13, 11, 9, 7
+];
+const gores = ["#3f7ff0", "#2fae6b", "#a3c94a", "#f2c84b", "#f08a3c", "#f0587a", "#8b6be8"];
+
+/** Aclara (cantidad positiva) u oscurece (negativa) un color. */
+function shade(hex: string, amount: number) {
+  const target = amount > 0 ? 255 : 0;
+  const channels = [1, 3, 5].map((at) => {
+    const value = parseInt(hex.slice(at, at + 2), 16);
+    return Math.round(value + (target - value) * Math.abs(amount));
+  });
+  return `rgb(${channels.join(" ")})`;
+}
 
 /** El globo de la marca, pixel por pixel, con el lugar desde donde llega cada uno. */
 export const balloonPixels = [
   ...balloonWidths.flatMap((width, y) =>
     Array.from({ length: width }, (_, index) => {
-      const x = (13 - width) / 2 + index;
-      const eye = (y === 4 || y === 5 || y === 6) && ((x > 2 && x < 6) || (x > 6 && x < 10));
-      const pupil = (y === 5 || y === 6) && (x === 4 || x === 5 || x === 8 || x === 9);
-      return { x, y, color: pupil ? "k" : eye ? "w" : rainbow[Math.min(12, x)] };
+      const x = (21 - width) / 2 + index;
+      const gore = Math.floor((index / width) * gores.length);
+      // Luz arriba a la izquierda, sombra abajo a la derecha, con algo de grano.
+      const light = 0.24 - (x - 4) * 0.018 - (y - 3) * 0.02 + (((x * 7 + y * 13) % 5) - 2) * 0.025;
+      return { x, y, fill: shade(gores[gore], Math.max(-0.38, Math.min(0.34, light))) };
     })
   ),
-  ...[4, 8].flatMap((x) => [12, 13].map((y) => ({ x, y, color: "m" }))),
-  ...[14, 15, 16].flatMap((y) =>
-    [4, 5, 6, 7, 8].map((x) => ({ x, y, color: (x + y) % 2 ? "m" : "n" }))
+  ...[19, 20, 21].flatMap((y) => [8, 12].map((x) => ({ x, y, fill: "#b98a63" }))),
+  ...[22, 23, 24, 25].flatMap((y) =>
+    [8, 9, 10, 11, 12].map((x) => ({
+      x,
+      y,
+      fill: y === 22 ? "#e2ad74" : (x + y) % 2 ? "#a8623a" : "#c98750"
+    }))
   )
 ].map((pixel, index) => ({
   ...pixel,
-  fill: colors[pixel.color],
-  fromX: ((index * 37) % 23) - 11,
-  fromY: ((index * 53) % 19) - 9,
-  delay: (index * 29) % 700
+  fromX: ((index * 37) % 47) - 23,
+  fromY: ((index * 53) % 31) - 15,
+  delay: (index * 29) % 900
 }));

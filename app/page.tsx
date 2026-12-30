@@ -516,13 +516,9 @@ function NameStory() {
   return (
     <section className="nameSection" id="nombre">
       <div className="container nameGrid">
-        <div className="nameTitle">
-          <h2>
-            ¿Por qué Juntando Pixels y no Juntando Píxeles?
-          </h2>
-          <JoiningPixels />
-        </div>
-        <div>
+        <JoiningPixels />
+        <div className="nameText">
+          <h2>¿Por qué Juntando Pixels y no Juntando Píxeles?</h2>
           <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
             La respuesta larga tiene un poco más de intención. Desde el principio
