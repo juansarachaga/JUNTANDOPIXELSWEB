@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Earth, Plus } from "lucide-react";
 import Guide from "./Guide";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
@@ -37,27 +37,33 @@ const customProducts = [
 const services = [
   {
     title: "Sitios web",
-    text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar."
+    text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar.",
+    items: ["Sitios institucionales", "Landing pages", "Rediseño de sitios existentes"]
   },
   {
     title: "Tiendas online",
-    text: "Productos, carrito, medios de pago y envíos. Te la dejamos lista para vender."
+    text: "Tu negocio vendiendo por internet. Te la dejamos lista para recibir pedidos.",
+    items: ["Carga y orden de productos", "Medios de pago y envíos", "Arreglos en el carrito y el pago"]
   },
   {
     title: "Optimización técnica",
-    text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos."
+    text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos.",
+    items: ["Velocidad y errores", "Versión para celulares", "SEO técnico"]
   },
   {
     title: "Hosting y mantenimiento",
-    text: "Migraciones, dominios, SSL, actualizaciones y soporte."
+    text: "Nos ocupamos de la parte técnica para que vos te dediques a tu trabajo.",
+    items: ["Migraciones de hosting", "Dominio y certificado SSL", "Actualizaciones y soporte"]
   },
   {
     title: "Diseño e identidad",
-    text: "Interfaces, piezas gráficas y marca, para que todo se vea parte de lo mismo."
+    text: "Tu marca y tus pantallas, para que todo se vea parte de lo mismo.",
+    items: ["Logo e identidad visual", "Diseño de interfaces", "Piezas gráficas para cada canal"]
   },
   {
     title: "Foto, video y dron",
-    text: "Fotos de marca, contenido para redes y tomas aéreas de productos, espacios u obras."
+    text: "Contenido propio para tu web y tus redes, en lugar de fotos de archivo.",
+    items: ["Fotos de marca y de producto", "Videos para redes", "Tomas aéreas de espacios u obras"]
   }
 ];
 
@@ -151,7 +157,8 @@ const questions = [
   },
   {
     question: "¿Trabajan con clientes de fuera de La Plata?",
-    answer: "Sí. Estamos en La Plata y tomamos proyectos de toda Argentina."
+    answer: "Sí. Estamos en La Plata y tomamos proyectos de todo el mundo.",
+    earth: true
   }
 ];
 
@@ -199,7 +206,7 @@ function JsonLd() {
     ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
     description:
       "Aplicaciones a medida, sitios web, tiendas online, diseño y contenido audiovisual para empresas, comercios y profesionales.",
-    areaServed: ["La Plata", "Buenos Aires", "Argentina"],
+    areaServed: ["La Plata", "Buenos Aires", "Argentina", "Todo el mundo"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "La Plata",
@@ -328,6 +335,11 @@ function Services() {
           <li key={service.title}>
             <h3>{service.title}</h3>
             <p>{service.text}</p>
+            <ul>
+              {service.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
@@ -428,13 +440,16 @@ function Questions() {
     <section className="section container teamGrid questions" id="preguntas">
       <h2>Preguntas frecuentes</h2>
       <div>
-        {questions.map((item) => (
-          <details key={item.question}>
+        {questions.map((item, index) => (
+          <details key={item.question} open={index === 0}>
             <summary>
               <h3>{item.question}</h3>
               <Plus size={20} aria-hidden="true" />
             </summary>
-            <p>{item.answer}</p>
+            <p>
+              {item.answer}
+              {item.earth ? <Earth size={20} aria-hidden="true" /> : null}
+            </p>
           </details>
         ))}
       </div>
@@ -452,13 +467,17 @@ function NameStory() {
         <div>
           <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
-            <strong>Pixels</strong> tiene ese toque spanglish que representa bastante
-            bien lo que somos: una idea nacida acá, pero pensada para moverse sin
-            tantas fronteras.
+            La respuesta larga tiene un poco más de intención. Desde el principio
+            quisimos un nombre que sonara moderno, cercano y con una mirada más
+            amplia. <strong>Pixels</strong> tiene ese toque spanglish que representa
+            bastante bien lo que somos: una idea nacida acá, pero pensada para moverse
+            sin tantas fronteras.
           </p>
           <p>
             Además, un pixel solo parece poca cosa. Pero cuando muchos se juntan,
-            aparece una imagen.
+            aparece una imagen. Con las ideas pasa algo parecido: a veces todo empieza
+            con algo mínimo, casi invisible, hasta que se ordena, toma forma y termina
+            contando algo.
           </p>
           <p>
             Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.

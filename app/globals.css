@@ -129,10 +129,12 @@ img {
   background: var(--ink);
   color: var(--bg);
   font-weight: 500;
+  opacity: 0;
   transform: translateY(-200%);
 }
 
 .skipLink:focus {
+  opacity: 1;
   transform: none;
 }
 
@@ -385,13 +387,51 @@ main:focus {
 .serviceList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px clamp(28px, 4vw, 56px);
-  margin-top: 56px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.serviceList > li {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  background: var(--surface);
+}
+
+.serviceList h3 {
+  font-size: 1.3rem;
 }
 
 .serviceList p {
-  margin-top: 8px;
+  margin-block: 10px 22px;
   color: var(--muted);
+}
+
+.serviceList ul {
+  margin-top: auto;
+}
+
+.serviceList ul li {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 9px 0 9px 20px;
+  font-size: 0.97rem;
+}
+
+.serviceList ul li::before {
+  content: "";
+  position: absolute;
+  top: 1.15em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-soft);
+}
+
+.serviceList ul li:last-child {
+  padding-bottom: 0;
 }
 
 /* Proyectos */
@@ -583,6 +623,13 @@ main:focus {
   max-width: 36em;
   padding-bottom: 20px;
   color: var(--muted);
+}
+
+.questions details p svg {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--accent-soft);
+  vertical-align: -4px;
 }
 
 /* El nombre */
@@ -1315,12 +1362,16 @@ main:focus {
   }
 
   .serviceList {
-    gap: 24px;
-    margin-top: 36px;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .serviceList > li {
+    padding: 22px;
   }
 
   .serviceList p {
-    margin-top: 4px;
+    margin-block: 8px 16px;
   }
 
   .projectGrid {
