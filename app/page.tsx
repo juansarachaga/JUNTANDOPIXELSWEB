@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Guide from "./Guide";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import WhatsAppIcon from "./WhatsAppIcon";
+import SkipLink from "./SkipLink";
 import { email, siteUrl, whatsappGreeting, whatsappHref, whatsappNumber } from "./site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/"
+  }
+};
 
 const contactHref = `mailto:${email}`;
 const projectFormHref = "/consulta";
@@ -29,33 +37,27 @@ const customProducts = [
 const services = [
   {
     title: "Sitios web",
-    text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar.",
-    tag: "Next.js"
+    text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar."
   },
   {
     title: "Tiendas online",
-    text: "Productos, carrito, medios de pago y envíos. Te la dejamos lista para vender.",
-    tag: "WooCommerce"
+    text: "Productos, carrito, medios de pago y envíos. Te la dejamos lista para vender."
   },
   {
     title: "Optimización técnica",
-    text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos.",
-    tag: "SEO"
+    text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos."
   },
   {
     title: "Hosting y mantenimiento",
-    text: "Migraciones, dominios, SSL, actualizaciones y soporte.",
-    tag: "Soporte"
+    text: "Migraciones, dominios, SSL, actualizaciones y soporte."
   },
   {
     title: "Diseño e identidad",
-    text: "Interfaces, piezas gráficas y marca, para que todo se vea parte de lo mismo.",
-    tag: "UI/UX"
+    text: "Interfaces, piezas gráficas y marca, para que todo se vea parte de lo mismo."
   },
   {
     title: "Foto, video y dron",
-    text: "Fotos de marca, contenido para redes y tomas aéreas de productos, espacios u obras.",
-    tag: "Contenido"
+    text: "Fotos de marca, contenido para redes y tomas aéreas de productos, espacios u obras."
   }
 ];
 
@@ -63,42 +65,36 @@ const projects = [
   {
     name: "Domingo González & Cía",
     text: "Sitio institucional hecho desde cero: la empresa, sus productos y cómo contactarla.",
-    tag: "Next.js",
     href: "https://www.domgonsa.com.ar/",
     preview: "/project-previews/domingo-gonzalez.jpg"
   },
   {
     name: "SUA Catering",
     text: "Sitio completo y tienda online, con la carga y el orden de los productos.",
-    tag: "WooCommerce",
     href: "https://suacatering.com.ar/",
     preview: "/project-previews/sua-catering.jpg"
   },
   {
     name: "Flores Adry",
     text: "Optimización de la tienda y migración del hosting y de las aplicaciones del negocio.",
-    tag: "WooCommerce",
     href: "https://floresadry.com",
     preview: "/project-previews/flores-adry.jpg"
   },
   {
     name: "Grupo Nisen",
     text: "Coordinación y seguimiento del proyecto web.",
-    tag: "Web",
     href: "https://gruponisen.com.ar",
     preview: "/project-previews/grupo-nisen.jpg"
   },
   {
     name: "Frigorífico Federal S.A.",
     text: "Sitio web de la empresa.",
-    tag: "Web",
     href: "https://frigorificofederal.com",
     preview: "/project-previews/frigorifico-federal.jpg"
   },
   {
     name: "Soy Paula Martínez",
     text: "Sitio profesional: versión móvil, velocidad y usabilidad.",
-    tag: "Web",
     href: "https://soypaulamartinezok.com",
     preview: "/project-previews/soy-paula-martinez.jpg"
   }
@@ -139,9 +135,10 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 export default function Home() {
   return (
     <>
+      <SkipLink />
       <JsonLd />
       <Header />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <Services />
         <Projects />
@@ -163,20 +160,13 @@ function JsonLd() {
     image: `${siteUrl}/juntando-pixels-globo.jpg`,
     logo: `${siteUrl}/icon.png`,
     name: "Juntando Pixels",
-    alternateName: [
-      "JuntandoPixels",
-      "juntando pixels",
-      "juntando pixeles"
-    ],
+    alternateName: ["JuntandoPixels", "Juntando Píxeles"],
     url: `${siteUrl}/`,
     email,
+    ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
     description:
-      "Consultora digital de La Plata orientada a aplicaciones web, productos digitales personalizados, desarrollo web, eCommerce, software, diseño y contenido audiovisual.",
-    areaServed: [
-      "La Plata",
-      "Buenos Aires",
-      "Argentina"
-    ],
+      "Aplicaciones a medida, sitios web, tiendas online, diseño y contenido audiovisual para empresas, comercios y profesionales.",
+    areaServed: ["La Plata", "Buenos Aires", "Argentina"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "La Plata",
@@ -187,38 +177,7 @@ function JsonLd() {
       "@type": "Person",
       name: "Juan Pablo Saráchaga"
     },
-    serviceType: [
-      "Desarrollo web",
-      "Programacion web",
-      "Aplicaciones web",
-      "Productos digitales personalizados",
-      "Tiendas online",
-      "eCommerce",
-      "Software a medida",
-      "SEO tecnico"
-    ],
-    knowsAbout: [
-      "Juntando Pixels",
-      "JuntandoPixels",
-      "juntando pixels",
-      "juntando pixeles",
-      "aplicaciones web",
-      "productos digitales personalizados",
-      "productos digitales a medida",
-      "software personalizado",
-      "desarrollo web",
-      "desarrollo web La Plata",
-      "desarrollo web la plata buenos aires",
-      "programacion La Plata Buenos Aires",
-      "programacion la plata buenos aires",
-      "eCommerce",
-      "software a medida",
-      "WordPress",
-      "WooCommerce",
-      "Next.js",
-      "SEO técnico",
-      "contenido audiovisual"
-    ]
+    knowsAbout: ["Aplicaciones a medida", ...services.map((service) => service.title)]
   };
 
   // Imagen cuadrada que preferimos para la miniatura de Google.
@@ -270,16 +229,12 @@ function Hero() {
     <section className="hero" id="inicio">
       <div className="container heroGrid">
         <div>
-          <p className="badge">
-            <i aria-hidden="true" />
-            La Plata, Argentina · Software y diseño
-          </p>
           <h1>
-            Transformamos ideas en <span>productos digitales.</span>
+            Hacemos webs, tiendas y sistemas a medida <span>en La Plata.</span>
           </h1>
           <p className="lead">
-            Aplicaciones a medida, sitios web y tiendas online para empresas,
-            comercios y profesionales.
+            Para empresas, comercios y profesionales que necesitan vender,
+            mostrar lo que hacen u ordenar su trabajo.
           </p>
           <div className="actions">
             <a className="button primary" href={projectFormHref}>
@@ -290,7 +245,6 @@ function Hero() {
               Ver trabajos realizados
             </a>
           </div>
-          <p className="stack">Next.js · React · Node · WordPress</p>
         </div>
 
         <div className="heroArt" aria-hidden="true">
@@ -303,26 +257,6 @@ function Hero() {
             priority
             sizes="(max-width: 900px) 86vw, 540px"
           />
-          <div className="float floatCode">
-            <div className="dots">
-              <i />
-              <i />
-              <i />
-            </div>
-            <code>
-              <b>const</b> app = <em>JP</em>.build();
-            </code>
-          </div>
-          <svg className="float floatChart" viewBox="0 0 120 132">
-            <path d="M14 48 C26 30 34 52 48 38 S72 44 82 26 S98 26 106 14" />
-            {[18, 30, 24, 42, 34, 52].map((height, index) => (
-              <rect key={index} x={14 + index * 16} y={118 - height} width="10" height={height} rx="2" />
-            ))}
-          </svg>
-          <div className="float floatReady">
-            <Check size={14} strokeWidth={3} />
-            v1.0 Ready
-          </div>
         </div>
       </div>
     </section>
@@ -333,48 +267,28 @@ function Services() {
   return (
     <section className="section container" id="servicios">
       <h2>Qué hacemos</h2>
-      <div className="bento">
-        <article className="card appCard" id="aplicaciones">
-          <div className="cardTop">
-            <h3>
-              <span>01 /</span> Aplicaciones a medida
-            </h3>
-            <p className="tags">
-              <span>Next.js</span>
-              <span>React</span>
-              <span>Node</span>
-            </p>
-          </div>
-          <p className="cardText">
+      <article className="appPanel" id="aplicaciones">
+        <div>
+          <h3>Aplicaciones a medida</h3>
+          <p>
             Cuando una web no alcanza, armamos el sistema completo: usuarios,
             permisos, pagos, reportes y lo que haga falta conectar.
           </p>
-          <div className="window">
-            <div className="windowBar">
-              <i />
-              <i />
-              <i />
-            </div>
-            <ul>
-              {customProducts.map((product) => (
-                <li key={product}>{product}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
-        {services.map((service, index) => (
-          <article className="card" key={service.title}>
-            <div className="cardTop">
-              <span className="mono">{number(index + 1)} /</span>
-              <p className="tags">
-                <span>{service.tag}</span>
-              </p>
-            </div>
+        </div>
+        <ul>
+          {customProducts.map((product) => (
+            <li key={product}>{product}</li>
+          ))}
+        </ul>
+      </article>
+      <ul className="serviceList">
+        {services.map((service) => (
+          <li key={service.title}>
             <h3>{service.title}</h3>
-            <p className="cardText">{service.text}</p>
-          </article>
+            <p>{service.text}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -390,7 +304,7 @@ function Projects() {
       <div className="projectGrid">
         {projects.map((project) => (
           <a
-            className="card project"
+            className="project"
             key={project.name}
             href={project.href}
             target="_blank"
@@ -409,18 +323,17 @@ function Projects() {
                   alt={`Página de inicio de ${project.name}`}
                   width={960}
                   height={600}
-                  sizes="(max-width: 700px) 88vw, (max-width: 1000px) 44vw, 380px"
+                  sizes="(max-width: 640px) 36vw, (max-width: 1000px) 44vw, 380px"
                 />
               </div>
             </div>
-            <div className="cardTop">
-              <h3>{project.name}</h3>
-              <ArrowUpRight size={20} aria-hidden="true" />
+            <div className="projectText">
+              <h3>
+                {project.name}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </h3>
+              <p>{project.text}</p>
             </div>
-            <p className="cardText">{project.text}</p>
-            <p className="tags">
-              <span>{project.tag}</span>
-            </p>
           </a>
         ))}
       </div>
@@ -478,17 +391,13 @@ function NameStory() {
         <div>
           <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
-            La respuesta larga tiene un poco más de intención. Desde el principio
-            quisimos un nombre que sonara moderno, cercano y con una mirada más
-            amplia. <strong>Pixels</strong> tiene ese toque spanglish que representa
-            bastante bien lo que somos: una idea nacida acá, pero pensada para moverse
-            sin tantas fronteras.
+            <strong>Pixels</strong> tiene ese toque spanglish que representa bastante
+            bien lo que somos: una idea nacida acá, pero pensada para moverse sin
+            tantas fronteras.
           </p>
           <p>
             Además, un pixel solo parece poca cosa. Pero cuando muchos se juntan,
-            aparece una imagen. Con las ideas pasa algo parecido: a veces todo empieza
-            con algo mínimo, casi invisible, hasta que se ordena, toma forma y termina
-            contando algo.
+            aparece una imagen.
           </p>
           <p>
             Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.

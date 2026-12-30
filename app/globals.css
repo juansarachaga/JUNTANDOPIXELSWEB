@@ -113,13 +113,31 @@ img {
   margin-top: 16px;
 }
 
-.mono,
-.cardTop h3 span {
+.mono {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.95rem;
-  font-weight: 400;
-  letter-spacing: 0;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 50;
+  top: 10px;
+  left: 10px;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 /* Botones */
@@ -307,34 +325,8 @@ img {
   padding-block: clamp(32px, 4vw, 56px) clamp(48px, 5vw, 72px);
 }
 
-.badge {
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 6px 14px;
-  background: var(--surface);
-  font-size: 0.88rem;
-}
-
-.badge i {
-  width: 7px;
-  height: 7px;
-  background: var(--accent-soft);
-}
-
 .hero .lead {
   margin-block: 22px 32px;
-}
-
-.stack {
-  margin-top: 30px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.85rem;
 }
 
 .heroArt {
@@ -354,159 +346,94 @@ img {
   }
 }
 
-.float {
-  position: absolute;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: rgb(17 22 33 / 94%);
-  box-shadow: 0 14px 34px rgb(0 0 0 / 45%);
-}
+/* Servicios */
 
-.floatCode {
-  bottom: 15%;
-  left: -5%;
-  padding: 11px 15px 13px;
-}
-
-.dots,
-.windowBar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dots {
-  margin-bottom: 9px;
-}
-
-.dots i,
-.windowBar i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3a455a;
-}
-
-.floatCode code {
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  white-space: nowrap;
-}
-
-.floatCode b {
-  color: #c39bff;
-  font-weight: 400;
-}
-
-.floatCode em {
-  color: var(--accent-soft);
-  font-style: normal;
-}
-
-.floatChart {
-  right: -3%;
-  bottom: 20%;
-  width: 104px;
-  fill: var(--accent);
-}
-
-.floatChart path {
-  fill: none;
-  stroke: var(--accent-soft);
-  stroke-width: 2.5;
-}
-
-.floatReady {
-  right: 7%;
-  bottom: 6%;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-}
-
-.floatReady svg {
-  color: #4ade80;
-}
-
-/* Tarjetas */
-
-.bento {
+.appPanel {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px clamp(40px, 7vw, 96px);
+  align-items: center;
+  margin-top: 40px;
+  border-radius: var(--radius);
+  padding: clamp(28px, 4.5vw, 60px);
+  background: #1d4fd0;
+}
+
+.appPanel h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.appPanel p {
+  max-width: 30em;
+  margin-top: 14px;
+  color: #dbe6ff;
+  font-size: 1.08rem;
+}
+
+.appPanel li {
+  border-top: 1px solid rgb(255 255 255 / 28%);
+  padding-block: 11px;
+  font-weight: 500;
+}
+
+.appPanel li:first-child {
+  border-top: 0;
+}
+
+.serviceList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px clamp(28px, 4vw, 56px);
+  margin-top: 56px;
+}
+
+.serviceList p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* Proyectos */
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
   margin-top: 40px;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-  background: var(--surface);
-  transition: border-color 160ms;
-}
-
-.card:hover {
-  border-color: var(--line-strong);
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.cardText {
-  margin-top: 10px;
-  color: var(--muted);
-}
-
-.bento .card:not(.appCard) h3 {
-  margin-top: auto;
-  padding-top: 38px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tags span {
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 3px 10px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.appCard {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.appCard h3 {
-  font-size: 1.4rem;
+.project {
+  border-radius: 12px;
+  text-decoration: none;
 }
 
 .window {
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 160ms;
+}
+
+.project:hover .window {
+  border-color: var(--muted);
 }
 
 .windowBar {
   min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   border-bottom: 1px solid var(--line);
   padding-inline: 12px;
+}
+
+.windowBar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3a455a;
 }
 
 .windowBar span {
@@ -519,71 +446,24 @@ img {
   white-space: nowrap;
 }
 
-.appCard .window {
-  margin-top: 28px;
-  flex: 1;
+.projectText {
+  margin-top: 16px;
 }
 
-.appCard ul {
-  height: calc(100% - 32px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.appCard li {
-  min-height: 84px;
-  display: flex;
-  align-items: flex-end;
-  padding: 14px 16px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.appCard li:nth-child(even) {
-  border-left: 1px solid var(--line);
-}
-
-.appCard li:nth-child(n + 3) {
-  border-top: 1px solid var(--line);
-}
-
-.appCard li:first-child {
-  background: var(--accent);
-}
-
-/* Proyectos */
-
-.projectGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 40px;
-}
-
-.project {
-  padding: 14px 14px 20px;
-  text-decoration: none;
-}
-
-.project .cardTop {
-  margin-top: 18px;
-}
-
-.project .cardTop svg {
-  flex: none;
+.project h3 svg {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: -2px;
   color: var(--muted);
 }
 
-.project:hover .cardTop svg {
+.project:hover h3 svg {
   color: var(--accent-soft);
 }
 
-.project .cardText {
-  margin-block: 6px 16px;
-}
-
-.project .tags {
-  margin-top: auto;
+.project p {
+  margin-top: 6px;
+  color: var(--muted);
 }
 
 .shot {
@@ -1027,6 +907,26 @@ img {
   }
 }
 
+/* Página no encontrada */
+
+.notFound {
+  min-height: calc(100dvh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 90px);
+  padding-block: 48px;
+}
+
+.notFound .mascot {
+  width: clamp(110px, 18vw, 190px);
+  flex: none;
+}
+
+.notFound .lead {
+  margin-block: 18px 28px;
+}
+
 /* Consulta */
 
 .consultGrid {
@@ -1148,6 +1048,15 @@ img {
   accent-color: var(--accent-soft);
 }
 
+.formNote {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.formLive:empty {
+  display: none;
+}
+
 .formStatus,
 .formResultHeader {
   display: flex;
@@ -1215,12 +1124,6 @@ img {
   right: 0;
 }
 
-@media (min-width: 1001px) {
-  .bento .card:nth-child(n + 6) {
-    grid-column: span 2;
-  }
-}
-
 @media (max-width: 1000px) {
   .desktopNav {
     display: none;
@@ -1238,7 +1141,7 @@ img {
     gap: 8px;
   }
 
-  .bento,
+  .serviceList,
   .projectGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1276,6 +1179,7 @@ img {
 
 @media (max-width: 860px) {
   .heroGrid,
+  .appPanel,
   .teamGrid,
   .nameGrid,
   .consultGrid {
@@ -1334,24 +1238,85 @@ img {
     font-size: 0.92rem;
   }
 
-  .bento,
-  .projectGrid,
+  .section {
+    padding-block: 48px;
+  }
+
+  .nameSection {
+    padding-block: 56px;
+  }
+
+  .contactSection {
+    padding-block: 64px 88px;
+  }
+
   .formGrid,
-  .needGrid {
+  .needGrid,
+  .serviceList,
+  .projectGrid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .appCard {
-    grid-column: auto;
+  .appPanel {
+    gap: 20px;
+    margin-top: 28px;
   }
 
-  .appCard .cardTop {
+  .appPanel li {
+    padding-block: 8px;
+  }
+
+  .serviceList {
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .serviceList p {
+    margin-top: 4px;
+  }
+
+  .projectGrid {
+    gap: 22px;
+    margin-top: 28px;
+  }
+
+  /* En el celular cada proyecto es una fila: captura a la izquierda, texto a la derecha. */
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+
+  .windowBar {
+    display: none;
+  }
+
+  .projectText {
+    margin-top: 0;
+  }
+
+  .project h3 {
+    font-size: 1.08rem;
+  }
+
+  .project p {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .timeline {
+    margin-top: 28px;
+  }
+
+  .timeline li {
+    padding-bottom: 22px;
+  }
+
+  .notFound {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .bento .card:not(.appCard) h3 {
-    padding-top: 22px;
   }
 
   .teamList li {
@@ -1359,34 +1324,7 @@ img {
   }
 
   .heroArt {
-    padding-bottom: 72px;
-  }
-
-  .floatCode {
-    bottom: 0;
-    left: -5%;
-    padding: 9px 12px 10px;
-  }
-
-  .floatCode code {
-    font-size: 0.74rem;
-  }
-
-  .floatChart {
-    right: -5%;
-    bottom: 30%;
-    width: 74px;
-  }
-
-  .floatReady {
-    right: -5%;
-    bottom: 0;
-  }
-
-  .appCard li {
-    padding: 12px;
-    font-size: 0.95rem;
-    hyphens: auto;
+    width: min(74%, 300px);
   }
 }
 

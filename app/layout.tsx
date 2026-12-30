@@ -14,43 +14,8 @@ export const metadata: Metadata = {
     "Aplicaciones y desarrollo web en La Plata | Juntando Pixels",
   description:
     "Desarrollo de aplicaciones, productos digitales personalizados, sitios web y tiendas online en La Plata, Buenos Aires.",
-  keywords: [
-    "Juntando Pixels",
-    "JuntandoPixels",
-    "juntando pixels",
-    "juntando pixeles",
-    "desarrollo web La Plata",
-    "aplicaciones web La Plata",
-    "desarrollo de aplicaciones La Plata",
-    "productos digitales personalizados",
-    "productos digitales a medida",
-    "software personalizado La Plata",
-    "desarrollo web la plata buenos aires",
-    "programacion La Plata Buenos Aires",
-    "programacion la plata buenos aires",
-    "programador web La Plata",
-    "desarrollador web La Plata",
-    "paginas web La Plata",
-    "sitios web La Plata",
-    "desarrollo web",
-    "programacion",
-    "eCommerce",
-    "tiendas online",
-    "software a medida",
-    "aplicaciones a medida",
-    "diseño UI UX",
-    "fotografía",
-    "drones",
-    "contenido audiovisual",
-    "coworking creativo",
-    "La Plata",
-    "Juan Pablo Saráchaga"
-  ],
   authors: [{ name: "Juan Pablo Saráchaga" }],
   creator: "Juan Pablo Saráchaga",
-  alternates: {
-    canonical: "/"
-  },
   openGraph: {
     title:
       "Juntando Pixels | Aplicaciones y desarrollo web en La Plata",

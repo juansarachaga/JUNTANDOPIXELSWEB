@@ -3,12 +3,37 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ContactForm from "../ContactForm";
 import Logo from "../Logo";
-import { email } from "../site";
+import SkipLink from "../SkipLink";
+import { email, siteUrl } from "../site";
+
+const title = "Contanos tu idea | Juntando Pixels";
+const description =
+  "Contanos qué necesitás: una web, una tienda online o un sistema a medida. Te respondemos por email o WhatsApp.";
+const image = {
+  url: "/juntando-pixels-compartir.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Juntando Pixels"
+};
 
 export const metadata: Metadata = {
-  title: "Consulta de proyecto | Juntando Pixels",
-  description:
-    "Formulario de consulta para aplicaciones, productos digitales a medida, desarrollo web, tiendas online y soluciones digitales de Juntando Pixels.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: `${siteUrl}/consulta`,
+    siteName: "Juntando Pixels",
+    images: [image],
+    type: "website",
+    locale: "es_AR"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [image.url]
+  },
   alternates: {
     canonical: "/consulta"
   },
@@ -21,6 +46,7 @@ export const metadata: Metadata = {
 export default function ConsultaPage() {
   return (
     <>
+      <SkipLink />
       <header className="siteHeader container">
         <Link href="/" className="brand" aria-label="Juntando Pixels, inicio">
           <Logo />
@@ -30,7 +56,7 @@ export default function ConsultaPage() {
           Volver
         </Link>
       </header>
-      <main className="container consultGrid">
+      <main className="container consultGrid" id="contenido" tabIndex={-1}>
         <div>
           <h1>Contanos tu idea</h1>
           <p className="lead">

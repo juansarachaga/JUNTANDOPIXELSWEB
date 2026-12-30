@@ -131,7 +131,7 @@ export default function ContactForm({ email }: ContactFormProps) {
     setDraft(null);
     setCopied(false);
     setStatus("sending");
-    setStatusMessage("Enviando consulta...");
+    setStatusMessage("Enviando consulta…");
 
     try {
       const response = await fetch("/api/contact", {
@@ -190,7 +190,7 @@ export default function ContactForm({ email }: ContactFormProps) {
         </label>
         <label>
           <span>Email</span>
-          <input name="email" type="email" maxLength={200} autoComplete="email" required />
+          <input name="email" type="email" maxLength={200} autoComplete="email" spellCheck={false} required />
         </label>
         <label>
           <span>WhatsApp (opcional)</span>
@@ -238,7 +238,7 @@ export default function ContactForm({ email }: ContactFormProps) {
           name="message"
           maxLength={5000}
           rows={5}
-          placeholder="Objetivo del sitio, páginas necesarias, referencias, si ya tenés logo/fotos, formas de pago, envíos, integraciones..."
+          placeholder="Objetivo del sitio, páginas necesarias, referencias, si ya tenés logo/fotos, formas de pago, envíos, integraciones…"
           required
         />
       </label>
@@ -250,7 +250,7 @@ export default function ContactForm({ email }: ContactFormProps) {
 
       <div className="formActions">
         <button className="button primary" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Enviando..." : "Enviar consulta"}
+          {status === "sending" ? "Enviando…" : "Enviar consulta"}
           <Send size={18} aria-hidden="true" />
         </button>
         {whatsappNumber ? (
@@ -261,19 +261,24 @@ export default function ContactForm({ email }: ContactFormProps) {
         ) : null}
       </div>
 
-      {status !== "idle" ? (
-        <div className={`formStatus ${status}`} aria-live="polite">
-          {status === "sent" ? (
-            <CheckCircle2 size={20} aria-hidden="true" />
-          ) : (
-            <AlertCircle size={20} aria-hidden="true" />
-          )}
-          <span>{statusMessage}</span>
-        </div>
-      ) : null}
+      <p className="formNote">Usamos estos datos solo para responder tu consulta.</p>
+
+      {/* Siempre presente: los lectores de pantalla anuncian el cambio de texto. */}
+      <div className="formLive" role="status">
+        {status !== "idle" ? (
+          <div className={`formStatus ${status}`}>
+            {status === "sent" ? (
+              <CheckCircle2 size={20} aria-hidden="true" />
+            ) : (
+              <AlertCircle size={20} aria-hidden="true" />
+            )}
+            <span>{statusMessage}</span>
+          </div>
+        ) : null}
+      </div>
 
       {draft ? (
-        <div className="formResult" aria-live="polite">
+        <div className="formResult">
           <div className="formResultHeader">
             <CheckCircle2 size={20} aria-hidden="true" />
             <div>
