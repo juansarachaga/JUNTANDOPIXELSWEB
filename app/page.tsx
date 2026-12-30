@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Earth, Plus } from "lucide-react";
 import Guide from "./Guide";
+import JoiningPixels from "./JoiningPixels";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
+import { Drawing, PixelIcon } from "./PixelArt";
 import WhatsAppIcon from "./WhatsAppIcon";
 import SkipLink from "./SkipLink";
 import { email, siteUrl, whatsappGreeting, whatsappHref, whatsappNumber } from "./site";
@@ -25,43 +27,57 @@ const navItems = [
   { label: "Contacto", href: "#contacto" }
 ];
 
-const customProducts = [
-  "Paneles internos para equipos",
-  "Dashboards y reportes",
-  "Portales para clientes",
-  "Turnos, pedidos y reservas",
-  "Automatización de procesos",
-  "MVPs para validar ideas"
+/** Papelitos del día a día: el problema antes del sistema. */
+const notes = [
+  "¿Quién tomó este pedido?",
+  "Planilla final FINAL (2)",
+  "Anotar el turno del jueves",
+  "¿Esto ya se cobró?"
 ];
 
-const services = [
+const customProducts: { label: string; icon: Drawing }[] = [
+  { label: "Paneles internos para equipos", icon: "equipo" },
+  { label: "Dashboards y reportes", icon: "reportes" },
+  { label: "Portales para clientes", icon: "portal" },
+  { label: "Turnos, pedidos y reservas", icon: "turnos" },
+  { label: "Automatización de procesos", icon: "rayo" },
+  { label: "MVPs para validar ideas", icon: "cohete" }
+];
+
+const services: { title: string; icon: Drawing; text: string; items: string[] }[] = [
   {
     title: "Sitios web",
+    icon: "web",
     text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar.",
     items: ["Sitios institucionales", "Landing pages", "Rediseño de sitios existentes"]
   },
   {
     title: "Tiendas online",
+    icon: "tienda",
     text: "Tu negocio vendiendo por internet. Te la dejamos lista para recibir pedidos.",
     items: ["Carga y orden de productos", "Medios de pago y envíos", "Arreglos en el carrito y el pago"]
   },
   {
     title: "Optimización técnica",
+    icon: "lupa",
     text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos.",
     items: ["Velocidad y errores", "Versión para celulares", "SEO técnico"]
   },
   {
     title: "Hosting y mantenimiento",
+    icon: "servidor",
     text: "Nos ocupamos de la parte técnica para que vos te dediques a tu trabajo.",
     items: ["Migraciones de hosting", "Dominio y certificado SSL", "Actualizaciones y soporte"]
   },
   {
     title: "Diseño e identidad",
+    icon: "lapiz",
     text: "Tu marca y tus pantallas, para que todo se vea parte de lo mismo.",
     items: ["Logo e identidad visual", "Diseño de interfaces", "Piezas gráficas para cada canal"]
   },
   {
     title: "Foto, video y dron",
+    icon: "camara",
     text: "Contenido propio para tu web y tus redes, en lugar de fotos de archivo.",
     items: ["Fotos de marca y de producto", "Videos para redes", "Tomas aéreas de espacios u obras"]
   }
@@ -317,22 +333,31 @@ function Services() {
     <section className="section container" id="servicios">
       <h2>Qué hacemos</h2>
       <article className="appPanel" id="aplicaciones">
-        <div>
+        <div className="appIntro">
           <h3>Aplicaciones a medida</h3>
           <p>
             Cuando una web no alcanza, armamos el sistema completo: usuarios,
             permisos, pagos, reportes y lo que haga falta conectar.
           </p>
         </div>
-        <ul>
+        <ul className="notes" aria-label="Problemas de todos los días">
+          {notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+        <ul className="appList">
           {customProducts.map((product) => (
-            <li key={product}>{product}</li>
+            <li key={product.label}>
+              <PixelIcon name={product.icon} />
+              {product.label}
+            </li>
           ))}
         </ul>
       </article>
       <ul className="serviceList">
         {services.map((service) => (
           <li key={service.title}>
+            <PixelIcon name={service.icon} />
             <h3>{service.title}</h3>
             <p>{service.text}</p>
             <ul>
@@ -460,10 +485,13 @@ function Questions() {
 function NameStory() {
   return (
     <section className="nameSection" id="nombre">
-      <div className="container nameGrid crosses">
-        <h2>
-          ¿Por qué Juntando Pixels <span>y no Juntando Píxeles?</span>
-        </h2>
+      <div className="container nameGrid">
+        <div className="nameTitle">
+          <h2>
+            ¿Por qué Juntando Pixels <span>y no Juntando Píxeles?</span>
+          </h2>
+          <JoiningPixels />
+        </div>
         <div>
           <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
@@ -490,31 +518,41 @@ function NameStory() {
 
 function FinalCta() {
   return (
-    <section className="section container contactSection" id="contacto">
-      <h2>¿Tenés una aplicación o producto digital en mente?</h2>
-      <p className="sectionLead">
-        No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo la
-        encararíamos.
-      </p>
-      <div className="actions">
-        <a className="button primary" href={projectFormHref}>
-          Iniciar proyecto
-          <ArrowUpRight size={19} aria-hidden="true" />
-        </a>
-        {whatsappNumber ? (
-          <a
-            className="button secondary"
-            href={whatsappHref(whatsappGreeting)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon />
-            WhatsApp
+    <section className="contactSection" id="contacto">
+      <div className="container contactInner">
+        <h2>¿Tenés una idea dando vueltas?</h2>
+        <p className="sectionLead">
+          No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo la
+          encararíamos.
+        </p>
+        <div className="actions">
+          <a className="button primary" href={projectFormHref}>
+            Iniciar proyecto
+            <ArrowUpRight size={19} aria-hidden="true" />
           </a>
-        ) : null}
-        <a className="button secondary" href={contactHref}>
-          {email}
-        </a>
+          {whatsappNumber ? (
+            <a
+              className="button secondary"
+              href={whatsappHref(whatsappGreeting)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <WhatsAppIcon />
+              WhatsApp
+            </a>
+          ) : null}
+          <a className="button secondary" href={contactHref}>
+            {email}
+          </a>
+        </div>
+        <Image
+          className="contactBalloon"
+          src="/globo-pixels.webp"
+          alt=""
+          width={1100}
+          height={1250}
+          sizes="(max-width: 860px) 60vw, 460px"
+        />
       </div>
     </section>
   );

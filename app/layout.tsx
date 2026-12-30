@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Gochi_Hand } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ContactClicks from "./ContactClicks";
@@ -7,6 +7,13 @@ import { siteUrl } from "./site";
 
 const geist = Geist({ subsets: ["latin"], display: "swap", variable: "--font-text" });
 const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
+const gochi = Gochi_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+  variable: "--font-hand"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="es-AR" className={`${geist.variable} ${geistMono.variable} ${gochi.variable}`}>
       <body>
         {googleAnalyticsId ? (
           <>
