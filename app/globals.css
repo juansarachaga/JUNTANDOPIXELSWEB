@@ -537,6 +537,54 @@ main:focus {
   border-bottom: 1px solid var(--line-strong);
 }
 
+/* Preguntas */
+
+.questions {
+  align-items: start;
+}
+
+.questions details {
+  border-top: 1px solid var(--line-strong);
+}
+
+.questions details:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary svg {
+  flex: none;
+  color: var(--accent-soft);
+  transition: transform 160ms;
+}
+
+.questions details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.questions h3 {
+  font-size: 1.1rem;
+}
+
+.questions details p {
+  max-width: 36em;
+  padding-bottom: 20px;
+  color: var(--muted);
+}
+
 /* El nombre */
 
 .nameSection {

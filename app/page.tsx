@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import Guide from "./Guide";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
@@ -107,19 +107,51 @@ const process = [
   },
   {
     title: "Definimos la solución",
-    text: "Elegimos la arquitectura adecuada: sitio, tienda, panel interno, aplicación web o producto personalizado."
+    text: "Elegimos qué conviene: un sitio, una tienda, un panel interno o un sistema a medida."
   },
   {
     title: "Diseñamos y desarrollamos",
-    text: "Construimos una experiencia clara, responsive y fácil de usar, con foco en flujos reales y crecimiento futuro."
+    text: "Armamos algo claro y fácil de usar, que ande bien en el celular y pueda crecer después."
   },
   {
     title: "Publicamos y ajustamos",
-    text: "Configuramos dominio, hosting, SSL, performance, SEO técnico y dejamos el producto listo para usarse."
+    text: "Configuramos dominio, hosting y seguridad, cuidamos la velocidad y lo preparamos para Google."
   },
   {
     title: "Acompañamos",
     text: "Podemos seguir corrigiendo, mejorando y sumando nuevas funcionalidades después del lanzamiento."
+  }
+];
+
+const questions = [
+  {
+    question: "¿Cuánto cuesta una página web, una tienda o un sistema?",
+    answer:
+      "Depende de lo que haya que hacer: no es lo mismo un sitio para mostrar tu empresa que una tienda con pagos y envíos, o un sistema con usuarios y reportes. Contanos qué necesitás y te pasamos un presupuesto."
+  },
+  {
+    question: "¿Qué necesito tener para empezar?",
+    answer:
+      "Con la idea alcanza. Si ya tenés logo, fotos, textos o dominio, los usamos. Si te falta algo, también te podemos ayudar con eso."
+  },
+  {
+    question: "Ya tengo una web. ¿La pueden mejorar?",
+    answer:
+      "Sí. Revisamos sitios lentos, con errores o que no aparecen en Google, y corregimos lo que haga falta. No siempre hay que empezar de cero."
+  },
+  {
+    question: "¿Se ocupan del dominio y el hosting?",
+    answer:
+      "Sí. Configuramos dominio, hosting y certificado de seguridad, y también hacemos migraciones de un proveedor a otro."
+  },
+  {
+    question: "¿Qué pasa después de publicar?",
+    answer:
+      "Podemos seguir con el mantenimiento, las actualizaciones y el soporte, y sumar funciones nuevas a medida que las necesites."
+  },
+  {
+    question: "¿Trabajan con clientes de fuera de La Plata?",
+    answer: "Sí. Estamos en La Plata y tomamos proyectos de toda Argentina."
   }
 ];
 
@@ -144,6 +176,7 @@ export default function Home() {
         <Projects />
         <WorkProcess />
         <Team />
+        <Questions />
         <NameStory />
         <FinalCta />
       </main>
@@ -180,6 +213,15 @@ function JsonLd() {
     knowsAbout: ["Aplicaciones a medida", ...services.map((service) => service.title)]
   };
 
+  // Nombre con el que Google muestra el sitio.
+  const webSite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Juntando Pixels",
+    alternateName: "JuntandoPixels",
+    url: `${siteUrl}/`
+  };
+
   // Imagen cuadrada que preferimos para la miniatura de Google.
   const webPage = {
     "@context": "https://schema.org",
@@ -197,7 +239,7 @@ function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, webPage]) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, webSite, webPage]) }}
     />
   );
 }
@@ -381,6 +423,25 @@ function Team() {
   );
 }
 
+function Questions() {
+  return (
+    <section className="section container teamGrid questions" id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        {questions.map((item) => (
+          <details key={item.question}>
+            <summary>
+              <h3>{item.question}</h3>
+              <Plus size={20} aria-hidden="true" />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function NameStory() {
   return (
     <section className="nameSection" id="nombre">
@@ -446,14 +507,16 @@ function Footer() {
       <div className="container footerRow">
         <Logo />
         <nav aria-label="Pie de página">
-          {navItems.map((item) => (
+          {[...navItems, { label: "Preguntas", href: "#preguntas" }].map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
             </a>
           ))}
         </nav>
         <p>
-          La Plata, Argentina
+          La Plata, Buenos Aires, Argentina
+          <br />
+          <a href={contactHref}>{email}</a>
           <br />© {new Date().getFullYear()} Juntando Pixels
         </p>
       </div>

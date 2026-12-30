@@ -11,16 +11,16 @@ const geistMono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title:
-    "Aplicaciones y desarrollo web en La Plata | Juntando Pixels",
+    "Páginas web, tiendas y sistemas en La Plata | Juntando Pixels",
   description:
-    "Desarrollo de aplicaciones, productos digitales personalizados, sitios web y tiendas online en La Plata, Buenos Aires.",
+    "Hacemos páginas web, tiendas online y sistemas a medida en La Plata para empresas, comercios y profesionales. Contanos tu idea y pedí presupuesto.",
   authors: [{ name: "Juan Pablo Saráchaga" }],
   creator: "Juan Pablo Saráchaga",
   openGraph: {
     title:
-      "Juntando Pixels | Aplicaciones y desarrollo web en La Plata",
+      "Juntando Pixels | Webs, tiendas y sistemas a medida en La Plata",
     description:
-      "Desarrollo de aplicaciones, productos digitales personalizados, eCommerce y sitios web para empresas y profesionales.",
+      "Páginas web, tiendas online y sistemas a medida para empresas, comercios y profesionales.",
     url: siteUrl,
     siteName: "Juntando Pixels",
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/juntando-pixels-compartir.jpg",
         width: 1200,
         height: 630,
-        alt: "Juntando Pixels - Aplicaciones, desarrollo web y productos digitales"
+        alt: "Juntando Pixels: webs, tiendas y sistemas a medida en La Plata"
       }
     ],
     type: "website",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Juntando Pixels | Aplicaciones y desarrollo web en La Plata",
+      "Juntando Pixels | Webs, tiendas y sistemas a medida en La Plata",
     description:
-      "Desarrollo de aplicaciones, productos digitales personalizados, eCommerce y sitios web para empresas y profesionales.",
+      "Páginas web, tiendas online y sistemas a medida para empresas, comercios y profesionales.",
     images: ["/juntando-pixels-compartir.jpg"]
   },
   robots: {
