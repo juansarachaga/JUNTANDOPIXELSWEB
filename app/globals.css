@@ -14,7 +14,7 @@
   --accent-soft: #6ea3ff;
   /* Forma */
   --radius: 16px;
-  --mono: var(--font-mono), ui-monospace, monospace;
+  --title: var(--font-title), system-ui, sans-serif;
 }
 
 * {
@@ -48,9 +48,10 @@ ul, ol {
 }
 
 h1, h2, h3 {
+  font-family: var(--title);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
@@ -67,14 +68,6 @@ h3 {
   font-size: 1.2rem;
   letter-spacing: -0.02em;
   line-height: 1.3;
-}
-
-h1 span {
-  color: var(--muted);
-}
-
-.nameSection h2 span {
-  color: #6f6552;
 }
 
 a {
@@ -114,12 +107,6 @@ img {
 
 .sectionLead {
   margin-top: 16px;
-}
-
-.mono {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.95rem;
 }
 
 .skipLink {
@@ -368,16 +355,13 @@ main:focus {
   margin-top: 56px;
   border-radius: var(--radius);
   padding: clamp(24px, 4vw, 52px);
-  background:
-    linear-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgb(255 255 255 / 6%) 1px, transparent 1px) 0 0 / 28px 28px,
-    #1d4fd0;
+  background: #1d4fd0;
 }
 
 .appPanel h3 {
   font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .appIntro p {
@@ -451,53 +435,50 @@ main:focus {
 
 .serviceList {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(40px, 6vw, 88px);
+  margin-top: 28px;
 }
 
 .serviceList > li {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px;
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 28px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-block: 36px;
+}
+
+.serviceList > li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.serviceList .pixelIcon {
+  width: 64px;
+  height: 64px;
 }
 
 .serviceList h3 {
-  margin-top: 22px;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
 }
 
 .serviceList p {
-  margin-block: 10px 22px;
+  margin-block: 8px 16px;
   color: var(--muted);
-}
-
-.serviceList ul {
-  margin-top: auto;
 }
 
 .serviceList ul li {
   position: relative;
-  border-top: 1px solid var(--line);
-  padding: 9px 0 9px 20px;
-  font-size: 0.97rem;
+  padding: 3px 0 3px 18px;
 }
 
 .serviceList ul li::before {
   content: "";
   position: absolute;
-  top: 1.15em;
+  top: 0.95em;
   left: 0;
   width: 7px;
   height: 7px;
   background: var(--accent-soft);
-}
-
-.serviceList ul li:last-child {
-  padding-bottom: 0;
 }
 
 /* Proyectos */
@@ -524,32 +505,6 @@ main:focus {
 
 .project:hover .window {
   border-color: var(--muted);
-}
-
-.windowBar {
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border-bottom: 1px solid var(--line);
-  padding-inline: 12px;
-}
-
-.windowBar i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3a455a;
-}
-
-.windowBar span {
-  margin-left: 8px;
-  overflow: hidden;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .projectText {
@@ -626,6 +581,13 @@ main:focus {
 
 .timeline li:nth-child(5)::before {
   background: #f0587a;
+}
+
+.stepNumber {
+  color: var(--muted);
+  font-family: var(--title);
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .timeline h3 {
@@ -719,8 +681,8 @@ main:focus {
 .nameSection {
   border-block: 1px solid var(--line);
   padding-block: clamp(72px, 10vw, 150px);
-  background: #f4ecdd;
-  color: #1b1a17;
+  background: #b9d8ff;
+  color: #0a1a3f;
 }
 
 .nameGrid {
@@ -753,14 +715,14 @@ main:focus {
   display: grid;
   align-content: start;
   gap: 18px;
-  color: #453f34;
+  color: #1d325f;
   font-size: 1.08rem;
   line-height: 1.7;
 }
 
 .nameGrid .nameLead,
 .nameGrid strong {
-  color: #1b1a17;
+  color: #0a1a3f;
 }
 
 .nameGrid .nameLead {
@@ -775,8 +737,11 @@ main:focus {
 }
 
 .contactInner {
-  position: relative;
-  padding-block: clamp(88px, 11vw, 160px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px clamp(48px, 8vw, 120px);
+  align-items: center;
+  padding-block: clamp(72px, 8vw, 120px);
 }
 
 .contactSection h2 {
@@ -784,12 +749,27 @@ main:focus {
   font-size: clamp(2.4rem, 5vw, 4.2rem);
 }
 
-.contactBalloon {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  bottom: -130px;
-  width: min(38%, 460px);
+.ideaNote {
+  width: clamp(230px, 24vw, 310px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 2px 2px 34px 2px;
+  padding: 24px;
+  background: #f2c84b;
+  box-shadow: 0 22px 44px rgb(0 0 0 / 45%);
+  color: #221a06;
+  font-family: var(--font-hand), cursive;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  transform: rotate(4deg);
+  transition: transform 220ms ease-out;
+}
+
+.ideaNote:hover {
+  transform: rotate(0deg) scale(1.03);
 }
 
 .contactSection .actions {
@@ -1374,6 +1354,7 @@ main:focus {
   .appPanel,
   .teamGrid,
   .nameGrid,
+  .contactInner,
   .consultGrid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1386,7 +1367,7 @@ main:focus {
 @media (max-width: 640px) {
   /* Medidas que cortan igual con la tipografía de respaldo: la portada no salta. */
   h1 {
-    font-size: min(2.6rem, 10vw);
+    font-size: min(2.6rem, 9.2vw);
   }
 
   .hero .lead {
@@ -1439,14 +1420,14 @@ main:focus {
   }
 
   .contactInner {
-    padding-block: 56px 250px;
+    gap: 44px;
+    padding-block: 56px 72px;
   }
 
-  .contactBalloon {
-    right: 50%;
-    bottom: -50px;
-    width: 210px;
-    transform: translateX(50%);
+  .ideaNote {
+    width: 190px;
+    justify-self: center;
+    font-size: 1.9rem;
   }
 
   .formGrid,
@@ -1496,31 +1477,28 @@ main:focus {
   }
 
   .serviceList {
-    gap: 12px;
     margin-top: 12px;
   }
 
-  .serviceList > li {
-    padding: 22px;
+  .serviceList > li,
+  .serviceList > li:nth-last-child(2) {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 18px;
+    border-bottom: 1px solid var(--line-strong);
+    padding-block: 26px;
   }
 
-  .serviceList > li {
-    position: relative;
+  .serviceList > li:last-child {
+    border-bottom: 0;
   }
 
   .serviceList .pixelIcon {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    width: 44px;
+    height: 44px;
   }
 
   .serviceList h3 {
-    margin-top: 0;
-    padding-right: 48px;
-  }
-
-  .serviceList p {
-    margin-block: 8px 16px;
+    font-size: 1.35rem;
   }
 
   .projectGrid {
@@ -1534,10 +1512,6 @@ main:focus {
     grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
     gap: 16px;
     align-items: center;
-  }
-
-  .windowBar {
-    display: none;
   }
 
   .projectText {
@@ -1573,6 +1547,17 @@ main:focus {
 
   .heroArt {
     width: min(74%, 300px);
+  }
+}
+
+@media (max-width: 380px) {
+  /* Sin lugar para el botón: queda el de la portada. */
+  .headerCta:not(.backLink) {
+    display: none;
+  }
+
+  .mobileMenu {
+    margin-left: auto;
   }
 }
 

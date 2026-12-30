@@ -185,8 +185,6 @@ const team = [
   { title: "Video y dron", text: "Contenido para redes y tomas aéreas." }
 ];
 
-const number = (index: number) => String(index + 1).padStart(2, "0");
-
 export default function Home() {
   return (
     <>
@@ -281,8 +279,7 @@ function Header() {
         ))}
       </nav>
       <a className="headerCta" href={projectFormHref}>
-        Hablemos
-        <ArrowUpRight size={17} aria-hidden="true" />
+        Contanos tu idea
       </a>
       <MobileMenu items={navItems} />
     </header>
@@ -295,7 +292,7 @@ function Hero() {
       <div className="container heroGrid">
         <div>
           <h1>
-            Hacemos webs, tiendas y sistemas a medida <span>en La Plata.</span>
+            Hacemos webs, tiendas y sistemas a medida en La Plata.
           </h1>
           <p className="lead">
             Para empresas, comercios y profesionales que necesitan vender,
@@ -303,8 +300,7 @@ function Hero() {
           </p>
           <div className="actions">
             <a className="button primary" href={projectFormHref}>
-              Iniciar proyecto
-              <ArrowUpRight size={19} aria-hidden="true" />
+              Contanos tu idea
             </a>
             <a className="button secondary" href="#proyectos">
               Ver trabajos realizados
@@ -358,13 +354,15 @@ function Services() {
         {services.map((service) => (
           <li key={service.title}>
             <PixelIcon name={service.icon} />
-            <h3>{service.title}</h3>
-            <p>{service.text}</p>
-            <ul>
-              {service.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+              <ul>
+                {service.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ul>
@@ -390,12 +388,6 @@ function Projects() {
             rel="noreferrer"
           >
             <div className="window">
-              <div className="windowBar">
-                <i />
-                <i />
-                <i />
-                <span>{new URL(project.href).hostname.replace("www.", "")}</span>
-              </div>
               <div className="shot">
                 <Image
                   src={project.preview}
@@ -427,7 +419,7 @@ function WorkProcess() {
       <ol className="timeline">
         {process.map((step, index) => (
           <li key={step.title}>
-            <span className="mono">{number(index)}</span>
+            <span className="stepNumber">{index + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
           </li>
@@ -488,7 +480,7 @@ function NameStory() {
       <div className="container nameGrid">
         <div className="nameTitle">
           <h2>
-            ¿Por qué Juntando Pixels <span>y no Juntando Píxeles?</span>
+            ¿Por qué Juntando Pixels y no Juntando Píxeles?
           </h2>
           <JoiningPixels />
         </div>
@@ -520,39 +512,35 @@ function FinalCta() {
   return (
     <section className="contactSection" id="contacto">
       <div className="container contactInner">
-        <h2>¿Tenés una idea dando vueltas?</h2>
-        <p className="sectionLead">
-          No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo la
-          encararíamos.
-        </p>
-        <div className="actions">
-          <a className="button primary" href={projectFormHref}>
-            Iniciar proyecto
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </a>
-          {whatsappNumber ? (
-            <a
-              className="button secondary"
-              href={whatsappHref(whatsappGreeting)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon />
-              WhatsApp
+        <div>
+          <h2>¿Tenés una idea dando vueltas?</h2>
+          <p className="sectionLead">
+            No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo la
+            encararíamos.
+          </p>
+          <div className="actions">
+            <a className="button primary" href={projectFormHref}>
+              Contanos tu idea
             </a>
-          ) : null}
-          <a className="button secondary" href={contactHref}>
-            {email}
-          </a>
+            {whatsappNumber ? (
+              <a
+                className="button secondary"
+                href={whatsappHref(whatsappGreeting)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <WhatsAppIcon />
+                WhatsApp
+              </a>
+            ) : null}
+            <a className="button secondary" href={contactHref}>
+              {email}
+            </a>
+          </div>
         </div>
-        <Image
-          className="contactBalloon"
-          src="/globo-pixels.webp"
-          alt=""
-          width={1100}
-          height={1250}
-          sizes="(max-width: 860px) 60vw, 460px"
-        />
+        <a className="ideaNote" href={projectFormHref}>
+          Acá va tu idea
+        </a>
       </div>
     </section>
   );
