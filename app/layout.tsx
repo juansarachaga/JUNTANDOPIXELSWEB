@@ -62,7 +62,9 @@ export const viewport: Viewport = {
   themeColor: "#0a0d14"
 };
 
-const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID;
+// Flujo web "Juntando Pixels" de Google Analytics. Es un dato público.
+// Las vistas previas de Vercel no se miden, para no mezclar visitas propias.
+const googleAnalyticsId = process.env.VERCEL_ENV === "preview" ? "" : "G-T24GG5HFF1";
 
 export default function RootLayout({
   children

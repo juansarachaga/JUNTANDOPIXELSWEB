@@ -13,13 +13,9 @@ Luego abrir `http://localhost:3000`.
 
 ## Google Analytics
 
-Crear un archivo `.env.local` con el ID de medicion de Google Analytics:
-
-```bash
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-```
-
-En produccion, configurar la misma variable de entorno en el hosting.
+El ID de medicion esta en `app/layout.tsx` (`googleAnalyticsId`). Las vistas
+previas de Vercel no se miden. Eventos propios: `generate_lead`,
+`contacto_whatsapp`, `contacto_email`, `guia_abierta` y `guia_completada`.
 
 ## Formulario de contacto
 
