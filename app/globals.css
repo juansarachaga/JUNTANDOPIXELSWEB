@@ -938,6 +938,19 @@ main:focus {
   font-size: 0.94rem;
 }
 
+@media (max-width: 860px) {
+  .footerRow {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Tres enlaces por renglón en el celular. */
+  .footer nav {
+    max-width: 300px;
+    justify-content: center;
+  }
+}
+
 /* JP, la guía */
 
 .mascot {
