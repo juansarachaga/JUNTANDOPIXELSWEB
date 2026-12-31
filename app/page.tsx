@@ -22,6 +22,7 @@ const projectFormHref = "/consulta";
 const navItems = [
   { label: "Qué hacemos", href: "#servicios" },
   { label: "Proyectos", href: "#proyectos" },
+  { label: "Opiniones", href: "#opiniones" },
   { label: "Proceso", href: "#proceso" },
   { label: "Equipo", href: "#acerca" },
   { label: "Contacto", href: "#contacto" }
@@ -426,26 +427,31 @@ function Projects() {
 
 function Reviews() {
   return (
-    <section className="container reviews" aria-label="Opiniones de clientes">
-      {reviews.map((review) => (
-        <div className="review" key={review.company}>
-          <div className="clientLogo">
-            <Image
-              src={review.logo}
-              alt={review.company}
-              fill
-              sizes="(max-width: 640px) 180px, 280px"
-            />
-          </div>
-          <figure>
-            <blockquote>“{review.text}”</blockquote>
-            <figcaption>
-              <strong>{review.name}</strong>
-              {review.company}
-            </figcaption>
-          </figure>
-        </div>
-      ))}
+    <section className="reviewsSection" id="opiniones">
+      <div className="container">
+        <h2>Qué dicen los que trabajaron con nosotros</h2>
+        <ul className="reviews">
+          {reviews.map((review) => (
+            <li className="review" key={review.company}>
+              <div className="clientLogo">
+                <Image
+                  src={review.logo}
+                  alt={review.company}
+                  fill
+                  sizes="(max-width: 640px) 180px, 280px"
+                />
+              </div>
+              <figure>
+                <blockquote>“{review.text}”</blockquote>
+                <figcaption>
+                  <strong>{review.name}</strong>
+                  {review.company}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
