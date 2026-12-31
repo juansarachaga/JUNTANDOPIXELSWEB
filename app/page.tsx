@@ -306,10 +306,10 @@ function Projects() {
     <section className="section container" id="proyectos">
       <h2>Proyectos destacados</h2>
       <p className="sectionLead">
-        Tres de los trabajos que hicimos. Tocá uno para ver qué parte nos tocó.
+        Algunos de los trabajos que hicimos. Tocá uno para ver qué parte nos tocó.
       </p>
       <div className="projectGrid">
-        {projects.slice(0, 3).map((project) => (
+        {projects.map((project) => (
           <Link className="project" key={project.slug} href={`/proyectos#${project.slug}`}>
             <div className="window">
               <div className="shot">

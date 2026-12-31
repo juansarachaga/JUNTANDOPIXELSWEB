@@ -1,5 +1,5 @@
 /**
- * Los tres primeros aparecen también en el inicio.
+ * Se usan en el inicio (resumen) y en /proyectos (detalle).
  * Capturas grandes en public/project-previews/detalle: slug.jpg y slug-celular.jpg.
  *
  * El comentario del cliente (review) va con su texto exacto. Logo: PNG transparente, todo en
@@ -69,9 +69,9 @@ export const projects: Project[] = [
   {
     slug: "frigorifico-federal",
     name: "Frigorífico Federal S.A.",
-    text: "Sitio web de la empresa.",
+    text: "Sitio web hecho desde cero: historia, cortes, calidad y contacto.",
     about: "Frigorífico con una historia que empieza en 1972.",
-    work: ["Sitio web de la empresa", "Secciones de historia, cortes, calidad y contacto"],
+    work: ["Sitio web hecho desde cero", "Secciones de historia, cortes, calidad y contacto"],
     href: "https://frigorificofederal.com",
     preview: "/project-previews/frigorifico-federal.jpg"
   },
