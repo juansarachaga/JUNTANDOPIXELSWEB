@@ -60,9 +60,9 @@ export const projects: Project[] = [
   {
     slug: "grupo-nisen",
     name: "Grupo Nisen",
-    text: "Coordinación y seguimiento del proyecto web.",
+    text: "Sitio web hecho desde cero, con la coordinación y el seguimiento del proyecto.",
     about: "Grupo de arquitectura. El sitio pone las obras en primer plano.",
-    work: ["Coordinación del proyecto web", "Seguimiento del trabajo"],
+    work: ["Sitio web hecho desde cero", "Coordinación y seguimiento del proyecto"],
     href: "https://gruponisen.com.ar",
     preview: "/project-previews/grupo-nisen.jpg"
   },
@@ -78,9 +78,13 @@ export const projects: Project[] = [
   {
     slug: "soy-paula-martinez",
     name: "Soy Paula Martínez",
-    text: "Sitio profesional: versión móvil, velocidad y usabilidad.",
+    text: "Sitio profesional hecho desde cero: versión móvil, velocidad y usabilidad.",
     about: "Psicóloga y asesora de imagen personal, con asesorías y cursos.",
-    work: ["Versión para celulares", "Mejoras de velocidad", "Mejoras de usabilidad"],
+    work: [
+      "Sitio profesional hecho desde cero",
+      "Versión para celulares",
+      "Velocidad y facilidad de uso"
+    ],
     href: "https://soypaulamartinezok.com",
     preview: "/project-previews/soy-paula-martinez.jpg"
   }
