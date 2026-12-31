@@ -73,7 +73,12 @@ export const projects: Project[] = [
     about: "Frigorífico con una historia que empieza en 1972.",
     work: ["Sitio web hecho desde cero", "Secciones de historia, cortes, calidad y contacto"],
     href: "https://frigorificofederal.com",
-    preview: "/project-previews/frigorifico-federal.jpg"
+    preview: "/project-previews/frigorifico-federal.jpg",
+    review: {
+      name: "Mateo Morrone",
+      logo: "/logos-clientes/frigorifico-federal.png",
+      text: "Teníamos que innovar y armar una página nueva, no teníamos conocimientos y ustedes nos ayudaron con todo. Muy buen servicio desde el minuto 1 hasta dos años después!"
+    }
   },
   {
     slug: "soy-paula-martinez",
