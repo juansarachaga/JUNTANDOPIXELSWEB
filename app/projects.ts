@@ -78,13 +78,9 @@ export const projects: Project[] = [
   {
     slug: "soy-paula-martinez",
     name: "Soy Paula Martínez",
-    text: "Sitio profesional hecho desde cero: versión móvil, velocidad y usabilidad.",
+    text: "Sitio profesional hecho desde cero, rápido y fácil de usar.",
     about: "Psicóloga y asesora de imagen personal, con asesorías y cursos.",
-    work: [
-      "Sitio profesional hecho desde cero",
-      "Versión para celulares",
-      "Velocidad y facilidad de uso"
-    ],
+    work: ["Sitio profesional hecho desde cero", "Velocidad y facilidad de uso"],
     href: "https://soypaulamartinezok.com",
     preview: "/project-previews/soy-paula-martinez.jpg"
   }
