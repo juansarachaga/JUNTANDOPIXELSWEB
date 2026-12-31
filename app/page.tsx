@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Earth, Plus } from "lucide-react";
+import Link from "next/link";
+import { Earth, Plus } from "lucide-react";
+import FinalCta from "./FinalCta";
 import Guide from "./Guide";
 import JoiningPixels from "./JoiningPixels";
-import Logo from "./Logo";
-import MobileMenu from "./MobileMenu";
 import { Drawing, PixelIcon } from "./PixelArt";
-import WhatsAppIcon from "./WhatsAppIcon";
+import SiteFooter from "./SiteFooter";
+import SiteHeader from "./SiteHeader";
 import SkipLink from "./SkipLink";
-import { email, siteUrl, whatsappGreeting, whatsappHref, whatsappNumber } from "./site";
+import { projects } from "./projects";
+import { email, projectFormHref, siteUrl, whatsappNumber } from "./site";
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "/"
   }
 };
-
-const contactHref = `mailto:${email}`;
-const projectFormHref = "/consulta";
-
-const navItems = [
-  { label: "Qué hacemos", href: "#servicios" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Opiniones", href: "#opiniones" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Equipo", href: "#acerca" },
-  { label: "Contacto", href: "#contacto" }
-];
 
 /** Papelitos del día a día: el problema antes del sistema. */
 const notes = [
@@ -81,56 +71,6 @@ const services: { title: string; icon: Drawing; text: string; items: string[] }[
     icon: "camara",
     text: "Contenido propio para tu web y tus redes, en lugar de fotos de archivo.",
     items: ["Fotos de marca y de producto", "Videos para redes", "Tomas aéreas de espacios u obras"]
-  }
-];
-
-const projects = [
-  {
-    name: "Domingo González & Cía",
-    text: "Sitio institucional hecho desde cero: la empresa, sus productos y cómo contactarla.",
-    href: "https://www.domgonsa.com.ar/",
-    preview: "/project-previews/domingo-gonzalez.jpg"
-  },
-  {
-    name: "SUA Catering",
-    text: "Sitio completo y tienda online, con la carga y el orden de los productos.",
-    href: "https://suacatering.com.ar/",
-    preview: "/project-previews/sua-catering.jpg"
-  },
-  {
-    name: "Flores Adry",
-    text: "Optimización de la tienda y migración del hosting y de las aplicaciones del negocio.",
-    href: "https://floresadry.com",
-    preview: "/project-previews/flores-adry.jpg"
-  },
-  {
-    name: "Grupo Nisen",
-    text: "Coordinación y seguimiento del proyecto web.",
-    href: "https://gruponisen.com.ar",
-    preview: "/project-previews/grupo-nisen.jpg"
-  },
-  {
-    name: "Frigorífico Federal S.A.",
-    text: "Sitio web de la empresa.",
-    href: "https://frigorificofederal.com",
-    preview: "/project-previews/frigorifico-federal.jpg"
-  },
-  {
-    name: "Soy Paula Martínez",
-    text: "Sitio profesional: versión móvil, velocidad y usabilidad.",
-    href: "https://soypaulamartinezok.com",
-    preview: "/project-previews/soy-paula-martinez.jpg"
-  }
-];
-
-// Logos: PNG transparente, todo en blanco y recortado al borde, en public/logos-clientes.
-// El recuadro .clientLogo les da a todos el mismo espacio.
-const reviews = [
-  {
-    company: "Flores Adry",
-    name: "Ignacio",
-    logo: "/logos-clientes/flores-adry.png",
-    text: "Con Juan Pablo pasamos la web y los sistemas internos de Flores Adry a un hosting nuevo. Trabaja muy ordenado, documenta todo y siempre tiene una vuelta atrás lista por si algo sale mal. Nos dejó copias de seguridad automáticas que probamos y funcionan, y cada vez que hubo algo lo resolvió rápido. Lo recomiendo."
   }
 ];
 
@@ -202,19 +142,18 @@ export default function Home() {
     <>
       <SkipLink />
       <JsonLd />
-      <Header />
+      <SiteHeader />
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <Services />
         <Projects />
-        <Reviews />
         <WorkProcess />
         <Team />
         <Questions />
         <NameStory />
         <FinalCta />
       </main>
-      <Footer />
+      <SiteFooter />
       <Guide />
     </>
   );
@@ -275,27 +214,6 @@ function JsonLd() {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, webSite, webPage]) }}
     />
-  );
-}
-
-function Header() {
-  return (
-    <header className="siteHeader container">
-      <a className="brand" href="#inicio" aria-label="Juntando Pixels, inicio">
-        <Logo />
-      </a>
-      <nav className="desktopNav" aria-label="Navegación principal">
-        {navItems.map((item) => (
-          <a key={item.href} href={item.href}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      <a className="headerCta" href={projectFormHref}>
-        Contanos tu idea
-      </a>
-      <MobileMenu items={navItems} />
-    </header>
   );
 }
 
@@ -388,18 +306,11 @@ function Projects() {
     <section className="section container" id="proyectos">
       <h2>Proyectos destacados</h2>
       <p className="sectionLead">
-        Algunos los hicimos de forma directa y otros junto a agencias que nos
-        sumaron para la parte técnica.
+        Tres de los trabajos que hicimos. Tocá uno para ver qué parte nos tocó.
       </p>
       <div className="projectGrid">
-        {projects.map((project) => (
-          <a
-            className="project"
-            key={project.name}
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-          >
+        {projects.slice(0, 3).map((project) => (
+          <Link className="project" key={project.slug} href={`/proyectos#${project.slug}`}>
             <div className="window">
               <div className="shot">
                 <Image
@@ -412,45 +323,16 @@ function Projects() {
               </div>
             </div>
             <div className="projectText">
-              <h3>
-                {project.name}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </h3>
+              <h3>{project.name}</h3>
               <p>{project.text}</p>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
-    </section>
-  );
-}
-
-function Reviews() {
-  return (
-    <section className="reviewsSection" id="opiniones">
-      <div className="container">
-        <h2>Qué dicen los que trabajaron con nosotros</h2>
-        <ul className="reviews">
-          {reviews.map((review) => (
-            <li className="review" key={review.company}>
-              <div className="clientLogo">
-                <Image
-                  src={review.logo}
-                  alt={review.company}
-                  fill
-                  sizes="(max-width: 640px) 180px, 280px"
-                />
-              </div>
-              <figure>
-                <blockquote>“{review.text}”</blockquote>
-                <figcaption>
-                  <strong>{review.name}</strong>
-                  {review.company}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+      <div className="actions sectionActions">
+        <Link className="button secondary" href="/proyectos">
+          Ver proyectos y opiniones
+        </Link>
       </div>
     </section>
   );
@@ -545,66 +427,5 @@ function NameStory() {
         </div>
       </div>
     </section>
-  );
-}
-
-function FinalCta() {
-  return (
-    <section className="contactSection" id="contacto">
-      <div className="container contactInner">
-        <div>
-          <h2>¿Tenés una idea dando vueltas?</h2>
-          <p className="sectionLead">
-            No hace falta que lo tengas resuelto. Contanos la idea y te decimos cómo la
-            encararíamos.
-          </p>
-          <div className="actions">
-            <a className="button primary" href={projectFormHref}>
-              Contanos tu idea
-            </a>
-            {whatsappNumber ? (
-              <a
-                className="button secondary"
-                href={whatsappHref(whatsappGreeting)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <WhatsAppIcon />
-                WhatsApp
-              </a>
-            ) : null}
-            <a className="button secondary" href={contactHref}>
-              {email}
-            </a>
-          </div>
-        </div>
-        <a className="ideaNote" href={projectFormHref}>
-          Acá va tu idea
-        </a>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container footerRow">
-        <Logo />
-        <nav aria-label="Pie de página">
-          {[...navItems, { label: "Preguntas", href: "#preguntas" }].map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <p>
-          La Plata, Buenos Aires, Argentina
-          <br />
-          <a href={contactHref}>{email}</a>
-          <br />© {new Date().getFullYear()} Juntando Pixels
-        </p>
-      </div>
-    </footer>
   );
 }
