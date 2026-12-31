@@ -379,10 +379,22 @@ function NameStory() {
         <JoiningPixels />
         <div className="nameText">
           <h2>¿Por qué Juntando Pixels y no Juntando Píxeles?</h2>
-          <p className="nameLead">Porque nos gustó más cómo suena.</p>
+          <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
           <p>
-            Y porque un pixel solo parece poca cosa, pero cuando se juntan muchos aparece
-            una imagen. Con las ideas pasa algo parecido.
+            La respuesta larga tiene un poco más de intención. Desde el principio
+            quisimos un nombre que sonara moderno, cercano y con una mirada más
+            amplia. <strong>Pixels</strong> tiene ese toque spanglish que representa
+            bastante bien lo que somos: una idea nacida acá, pero pensada para moverse
+            sin tantas fronteras.
+          </p>
+          <p>
+            Además, un pixel solo parece poca cosa. Pero cuando muchos se juntan,
+            aparece una imagen. Con las ideas pasa algo parecido: a veces todo empieza
+            con algo mínimo, casi invisible, hasta que se ordena, toma forma y termina
+            contando algo.
+          </p>
+          <p>
+            Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.
           </p>
         </div>
       </div>
