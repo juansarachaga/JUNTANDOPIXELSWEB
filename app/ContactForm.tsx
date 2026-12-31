@@ -22,27 +22,19 @@ const failMessage =
   "No pudimos enviar la consulta. Tus datos siguen en el formulario: probá de nuevo en un momento.";
 
 const projectTypes = [
-  "Aplicación web / producto a medida",
-  "Panel de gestión interno",
-  "Sitio institucional",
-  "Tienda online / eCommerce",
-  "Landing page",
-  "Sistema a medida",
-  "Rediseño o mejoras",
+  "Sitio web",
+  "Tienda online",
+  "Sistema o aplicación a medida",
+  "Arreglar o renovar una web que ya tengo",
   "Todavía no lo tengo definido"
 ];
 
 const needs = [
-  "Aplicación personalizada",
-  "Panel o dashboard",
-  "Automatización de procesos",
-  "Tienda online",
-  "Iconografía o identidad visual",
-  "Fotos propias",
-  "Fotografía profesional",
-  "Videos o drones",
+  "Logo o diseño gráfico",
+  "Fotos",
+  "Video o dron",
   "Textos para la web",
-  "Dominio / hosting",
+  "Dominio y hosting",
   "Mantenimiento"
 ];
 

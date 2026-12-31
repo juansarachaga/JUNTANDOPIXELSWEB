@@ -468,7 +468,7 @@ main:focus {
 }
 
 .serviceList p {
-  margin-block: 8px 16px;
+  margin-top: 8px;
   color: var(--muted);
 }
 
@@ -595,14 +595,12 @@ main:focus {
   margin-top: 8px;
 }
 
-.caseText ul li,
-.serviceList ul li {
+.caseText ul li {
   position: relative;
   padding: 3px 0 3px 18px;
 }
 
-.caseText ul li::before,
-.serviceList ul li::before {
+.caseText ul li::before {
   content: "";
   position: absolute;
   top: 0.95em;
@@ -681,8 +679,7 @@ main:focus {
   margin-block: 12px 8px;
 }
 
-.timeline p,
-.teamList p {
+.timeline p {
   color: var(--muted);
 }
 
@@ -695,17 +692,12 @@ main:focus {
   align-items: center;
 }
 
-.teamList li {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  gap: 4px 24px;
-  align-items: baseline;
-  border-top: 1px solid var(--line-strong);
-  padding-block: 20px;
+#acerca {
+  row-gap: 20px;
 }
 
-.teamList li:last-child {
-  border-bottom: 1px solid var(--line-strong);
+#acerca .sectionLead {
+  margin-top: 0;
 }
 
 /* Preguntas */
@@ -1705,10 +1697,6 @@ main:focus {
   .notFound {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .teamList li {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .heroArt {

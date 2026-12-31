@@ -27,50 +27,44 @@ const notes = [
 ];
 
 const customProducts: { label: string; icon: Drawing }[] = [
-  { label: "Paneles internos para equipos", icon: "equipo" },
-  { label: "Dashboards y reportes", icon: "reportes" },
-  { label: "Portales para clientes", icon: "portal" },
+  { label: "Paneles para tu equipo", icon: "equipo" },
+  { label: "Reportes con tus números", icon: "reportes" },
+  { label: "Acceso para tus clientes", icon: "portal" },
   { label: "Turnos, pedidos y reservas", icon: "turnos" },
-  { label: "Automatización de procesos", icon: "rayo" },
-  { label: "MVPs para validar ideas", icon: "cohete" }
+  { label: "Tareas que se hacen solas", icon: "rayo" },
+  { label: "Primera versión de tu idea", icon: "cohete" }
 ];
 
-const services: { title: string; icon: Drawing; text: string; items: string[] }[] = [
+const services: { title: string; icon: Drawing; text: string }[] = [
   {
     title: "Sitios web",
     icon: "web",
-    text: "Para empresas y profesionales que necesitan mostrar qué hacen y que los puedan contactar.",
-    items: ["Sitios institucionales", "Landing pages", "Rediseño de sitios existentes"]
+    text: "La página de tu empresa o de tu trabajo, hecha desde cero o renovando la que ya tenés."
   },
   {
     title: "Tiendas online",
     icon: "tienda",
-    text: "Tu negocio vendiendo por internet. Te la dejamos lista para recibir pedidos.",
-    items: ["Carga y orden de productos", "Medios de pago y envíos", "Arreglos en el carrito y el pago"]
+    text: "Cargamos los productos y dejamos andando los pagos y los envíos. Si ya tenés una y el carrito falla, lo arreglamos."
   },
   {
-    title: "Optimización técnica",
+    title: "Webs lentas o con errores",
     icon: "lupa",
-    text: "¿Tu sitio anda lento, da errores o no aparece en Google? Lo revisamos y lo corregimos.",
-    items: ["Velocidad y errores", "Versión para celulares", "SEO técnico"]
+    text: "Buscamos por qué tarda, qué se rompe en el celular o por qué no aparece en Google, y lo corregimos."
   },
   {
     title: "Hosting y mantenimiento",
     icon: "servidor",
-    text: "Nos ocupamos de la parte técnica para que vos te dediques a tu trabajo.",
-    items: ["Migraciones de hosting", "Dominio y certificado SSL", "Actualizaciones y soporte"]
+    text: "Mudamos tu sitio de hosting, vemos lo del dominio y el certificado, y lo mantenemos actualizado."
   },
   {
-    title: "Diseño e identidad",
+    title: "Logo y diseño gráfico",
     icon: "lapiz",
-    text: "Tu marca y tus pantallas, para que todo se vea parte de lo mismo.",
-    items: ["Logo e identidad visual", "Diseño de interfaces", "Piezas gráficas para cada canal"]
+    text: "El logo, los colores y las piezas para redes o para imprimir, en la misma línea que la web."
   },
   {
     title: "Foto, video y dron",
     icon: "camara",
-    text: "Contenido propio para tu web y tus redes, en lugar de fotos de archivo.",
-    items: ["Fotos de marca y de producto", "Videos para redes", "Tomas aéreas de espacios u obras"]
+    text: "Fotos de tus productos y de tu gente, videos para redes y tomas aéreas de obras o espacios."
   }
 ];
 
@@ -128,13 +122,6 @@ const questions = [
     answer: "Sí. Estamos en La Plata y tomamos proyectos de todo el mundo.",
     earth: true
   }
-];
-
-const team = [
-  { title: "Desarrollo", text: "Sitios, tiendas, aplicaciones e integraciones." },
-  { title: "Diseño gráfico", text: "Interfaces, identidad y piezas para cada canal." },
-  { title: "Fotografía", text: "Institucional, de marca y de producto." },
-  { title: "Video y dron", text: "Contenido para redes y tomas aéreas." }
 ];
 
 export default function Home() {
@@ -288,11 +275,6 @@ function Services() {
             <div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-              <ul>
-                {service.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
             </div>
           </li>
         ))}
@@ -358,22 +340,12 @@ function WorkProcess() {
 function Team() {
   return (
     <section className="section container teamGrid" id="acerca">
-      <div>
-        <h2>Un equipo para mirar cada proyecto desde varios frentes</h2>
-        <p className="sectionLead">
-          No tenés que coordinar a cuatro proveedores distintos. Sumamos solo lo que
-          hace falta: a veces es una web completa con fotos y textos, y a veces es
-          arreglar un checkout que no funciona.
-        </p>
-      </div>
-      <ul className="teamList">
-        {team.map((role) => (
-          <li key={role.title}>
-            <h3>{role.title}</h3>
-            <p>{role.text}</p>
-          </li>
-        ))}
-      </ul>
+      <h2>No tenés que andar coordinando a cuatro proveedores</h2>
+      <p className="sectionLead">
+        El programador, el diseñador y el fotógrafo los ponemos nosotros, y solo si hacen
+        falta. A veces es una web completa con fotos y textos. Otras, arreglar un carrito
+        que no cobra.
+      </p>
     </section>
   );
 }
@@ -407,22 +379,10 @@ function NameStory() {
         <JoiningPixels />
         <div className="nameText">
           <h2>¿Por qué Juntando Pixels y no Juntando Píxeles?</h2>
-          <p className="nameLead">La respuesta corta es simple: porque nos gustó más.</p>
+          <p className="nameLead">Porque nos gustó más cómo suena.</p>
           <p>
-            La respuesta larga tiene un poco más de intención. Desde el principio
-            quisimos un nombre que sonara moderno, cercano y con una mirada más
-            amplia. <strong>Pixels</strong> tiene ese toque spanglish que representa
-            bastante bien lo que somos: una idea nacida acá, pero pensada para moverse
-            sin tantas fronteras.
-          </p>
-          <p>
-            Además, un pixel solo parece poca cosa. Pero cuando muchos se juntan,
-            aparece una imagen. Con las ideas pasa algo parecido: a veces todo empieza
-            con algo mínimo, casi invisible, hasta que se ordena, toma forma y termina
-            contando algo.
-          </p>
-          <p>
-            Y sí, también hay que decirlo: <strong>Juntando Pixels suena mejor</strong>.
+            Y porque un pixel solo parece poca cosa, pero cuando se juntan muchos aparece
+            una imagen. Con las ideas pasa algo parecido.
           </p>
         </div>
       </div>
